@@ -1,8 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/shop.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="2_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/transaction_panel.tscn" id="3_panel"]
 
 [node name="Main" type="Node2D" unique_id=97171437]
 
 [node name="Shop" type="Node2D" parent="." unique_id=794181742 instance=ExtResource("1_o5qli")]
 position = Vector2(16, 18)
+
+[node name="HUD" parent="." instance=ExtResource("2_hud")]
+
+[node name="TransactionPanel" parent="." instance=ExtResource("3_panel")]

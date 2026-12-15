@@ -2,7 +2,7 @@
 
 Game simulasi manajemen 2D top-down bertema toko kecil dengan karakter utama seekor kucing.
 
-Tahap saat ini mencakup fondasi project, toko placeholder, karakter Catie, animasi berjalan empat arah, dan pergerakan WASD. Belum ada interaksi, ekonomi, NPC, maupun UI.
+Tahap saat ini mencakup fondasi project, toko placeholder, karakter Catie, animasi berjalan empat arah, pergerakan WASD, interaksi konter, dan transaksi numerasi pertama. Belum ada NPC customer, stok barang, maupun interior final.
 
 ## Menjalankan project
 
@@ -28,8 +28,48 @@ Jendela awal berukuran 1280x720, yaitu 4x dari resolusi dasar 320x180.
 | `A` | Bergerak ke kiri |
 | `S` | Bergerak ke bawah |
 | `D` | Bergerak ke kanan |
+| `E` | Layani pelanggan saat dekat konter |
+| `1` / `2` / `3` | Memilih jawaban pada panel transaksi |
 
 Tombol dapat digabung untuk bergerak diagonal. Karena animasi hanya memiliki empat arah, arah hadap mengikuti sumbu gerak yang dominan. Jika gerak diagonal sama besar, arah vertikal yang dipakai. Saat berhenti, animasi berhenti dan menampilkan frame idle pertama.
+
+Saat panel transaksi terbuka, Catie berhenti menerima input gerak sampai panel ditutup.
+
+## Interaksi dan numerasi
+
+Alur transaksi saat ini:
+
+1. Catie mendekati area konter di tengah toko. Prompt `E - Layani` muncul.
+2. Tekan `E` untuk membuka panel pesanan pelanggan.
+3. Panel menampilkan struk pesanan: baris barang dan harga, lalu baris `Total` atau `Kembalian` dengan tanda `?`.
+4. Tiga tombol jawaban, masing-masing diawali nomor tombol `1`, `2`, atau `3`. Tombol juga bisa diklik.
+5. Jawaban salah mengubah kotak umpan balik menjadi kuning dan menampilkan petunjuk. Percobaan tidak dibatasi.
+6. Jawaban salah kedua menampilkan langkah perhitungan lengkap.
+7. Jawaban benar mengungkap jawaban pada struk, mengubah kotak menjadi hijau, menambah koin, lalu menutup panel.
+8. Catie bisa bergerak lagi setelah panel tertutup.
+
+Jenis soal yang dipakai:
+
+| Jenis | Contoh |
+| --- | --- |
+| Perkalian | `3 ekor ikan × 4 koin`, total `12 koin` |
+| Penjumlahan | `Apel 7 koin` + `Susu 4 koin`, total `11 koin` |
+| Pengurangan (kembalian) | `Total 12 koin`, dibayar `20 koin`, kembalian `8 koin` |
+
+Jumlah koin tampil sebagai ikon koin di kiri atas layar. Koin bertambah sebesar nilai belanja, bukan nilai kembalian. Semua soal dibangkitkan ulang secara acak setiap transaksi, sehingga setiap percobaan terasa berbeda.
+
+## Menyesuaikan soal numerasi
+
+Semua soal berada di `scripts/transaction_panel.gd`.
+
+- `ITEMS` mengatur nama dan satuan barang.
+- `_build_multiplication()` mengatur jumlah barang dan harga satuan.
+- `_build_addition()` mengatur dua harga yang dijumlahkan.
+- `_build_change()` mengatur total belanja dan pilihan uang dibayar.
+- `_reward` menentukan koin yang didapat pemain.
+- Durasi pesan benar sebelum panel tertutup adalah `0.9` detik.
+
+Untuk menaikkan tingkat kesulitan, ubah rentang angka pada fungsi-fungsi tersebut. Soal diskon, laba, atau persentase sebaiknya ditambahkan sebagai jenis baru setelah alur dasar ini stabil.
 
 ## Pengaturan pixel art
 
@@ -43,6 +83,17 @@ Tombol dapat digabung untuk bergerak diagonal. Karena animasi hanya memiliki emp
 | Default texture filter | `Nearest` |
 | Snap 2D transform & vertex ke pixel | Aktif |
 | Ukuran tile dasar | 16x16 piksel |
+
+## Tampilan antarmuka (UI)
+
+UI memakai font pixel **Silkscreen** berukuran 8 piksel dengan antialiasing, hinting, dan subpixel positioning dimatikan. Tujuannya agar teks tetap tajam ketika viewport 320x180 diperbesar 4x ke 1280x720.
+
+- **Theme:** `assets/ui/theme/ui_theme.tres` mengatur font default, ukuran 8, serta warna teks judul, angka, dan teks redup.
+- **HUD:** ikon koin 8x8 dan prompt tombol `E`. HUD berada di `layer 20`, di atas panel, sehingga jumlah koin tetap terang saat transaksi.
+- **Panel transaksi:** title bar dengan avatar Catie, struk dua kolom, tiga tombol jawaban bertepi, dan kotak umpan balik yang berubah warna.
+- **Kedalaman visual:** bingkai 2 piksel, bayangan, garis pemisah, dan tombol dengan efek tekan. Semua sudut dibuat siku agar konsisten dengan pixel art.
+
+Jika mengganti font, pakai font pixel dan ukuran kelipatan 8 (8, 16, 24). Aktifkan pengaturan import dengan antialiasing nonaktif agar hasilnya tetap tajam. Jangan memakai ukuran pecahan seperti 7 atau 9 karena glyph akan kehilangan piksel.
 
 ## Struktur folder
 
@@ -70,13 +121,26 @@ cat-shop/
 │   │       ├── mat_placeholder.png
 │   │       └── shop_tileset.tres
 │   ├── items/                             # disiapkan untuk nanti
-│   └── ui/                                # disiapkan untuk nanti
+│   └── ui/
+│       ├── coin.png                       # ikon koin HUD 8x8
+│       ├── fonts/
+│       │   ├── Silkscreen-Regular.ttf
+│       │   ├── Silkscreen-Bold.ttf
+│       │   └── OFL.txt
+│       └── theme/
+│           └── ui_theme.tres              # font dan warna UI
 ├── scenes/
-│   ├── main.tscn                          # main scene
-│   ├── shop.tscn                          # toko + instance karakter
-│   └── cat.tscn                           # CharacterBody2D karakter
+│   ├── main.tscn                          # main scene + HUD + panel transaksi
+│   ├── shop.tscn                          # toko, karakter, area interaksi
+│   ├── cat.tscn                           # CharacterBody2D karakter
+│   └── ui/
+│       ├── hud.tscn                       # koin dan prompt interaksi
+│       └── transaction_panel.tscn         # panel soal numerasi
 └── scripts/
-	└── cat.gd                             # input, movement, dan animasi
+	├── cat.gd                             # gerak, animasi, dan freeze
+	├── shop.gd                            # area interaksi, buka panel, koin
+	├── hud.gd                             # tampilan koin dan prompt
+	└── transaction_panel.gd               # soal, jawaban, umpan balik
 ```
 
 ## Karakter dan animasi
@@ -103,6 +167,8 @@ Setiap animasi berisi 4 frame 16x16, berjalan pada 8 FPS dan looping. Animasi id
 - **Frame karakter:** ganti file di `assets/characters/cat/frames/` dengan PNG 16x16 bernama sama, atau ubah `catie_frames.tres` melalui panel SpriteFrames di Godot.
 - **Tile toko:** ganti empat PNG 16x16 di `assets/environment/tiles/`. Source ID pada `shop_tileset.tres`: `0` floor, `1` wall, `2` counter, `3` mat.
 - **Kecepatan karakter:** pilih node `Cat` di `scenes/cat.tscn`, lalu ubah nilai `Move Speed` pada Inspector.
+- **Font dan tema UI:** ubah `assets/ui/theme/ui_theme.tres` untuk warna dan ukuran, atau ganti TTF di `assets/ui/fonts/`. Font harus tetap diimpor tanpa antialiasing.
+- **Ikon koin:** ganti `assets/ui/coin.png` dengan PNG 8x8.
 
 ## Menjaga project tetap stabil
 
@@ -127,3 +193,7 @@ Pengujian: [skenario yang harus dicoba]
 ```
 
 File `.import` di samping setiap PNG dan folder `.godot/` adalah hasil otomatis Godot, bukan bagian dari asset.
+
+## Kredit
+
+Font UI **Silkscreen** oleh Jason Kottke, digunakan di bawah SIL Open Font License 1.1. Teks lisensi lengkap ada di `assets/ui/fonts/OFL.txt`.

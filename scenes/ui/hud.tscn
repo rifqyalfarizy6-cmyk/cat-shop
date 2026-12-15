@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Theme" path="res://assets/ui/theme/ui_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/coin.png" id="3_coin"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_coin"]
+content_margin_left = 3.0
+content_margin_top = 2.0
+content_margin_right = 3.0
+content_margin_bottom = 2.0
+bg_color = Color(0.0784314, 0.101961, 0.164706, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.247059, 0.290196, 0.407843, 1)
+shadow_color = Color(0, 0, 0, 0.45098)
+shadow_size = 2
+shadow_offset = Vector2(1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
+content_margin_left = 5.0
+content_margin_top = 3.0
+content_margin_right = 5.0
+content_margin_bottom = 3.0
+bg_color = Color(0.0784314, 0.101961, 0.164706, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85098, 0.705882, 0.352941, 1)
+shadow_color = Color(0, 0, 0, 0.501961)
+shadow_size = 2
+shadow_offset = Vector2(1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_key"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 0.0
+bg_color = Color(0.164706, 0.203922, 0.313726, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.94902, 0.811765, 0.478431, 1)
+
+[node name="HUD" type="CanvasLayer" groups=["hud"]]
+layer = 20
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="CoinPanel" type="PanelContainer" parent="Root"]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 40.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_coin")
+
+[node name="CoinRow" type="HBoxContainer" parent="Root/CoinPanel"]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="Root/CoinPanel/CoinRow"]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("3_coin")
+
+[node name="CoinLabel" type="Label" parent="Root/CoinPanel/CoinRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"Accent"
+text = "0"
+
+[node name="PromptCenter" type="CenterContainer" parent="Root"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -26.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PromptPanel" type="PanelContainer" parent="Root/PromptCenter"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_prompt")
+
+[node name="PromptRow" type="HBoxContainer" parent="Root/PromptCenter/PromptPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="KeyCap" type="PanelContainer" parent="Root/PromptCenter/PromptPanel/PromptRow"]
+custom_minimum_size = Vector2(11, 11)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_key")
+
+[node name="KeyLabel" type="Label" parent="Root/PromptCenter/PromptPanel/PromptRow/KeyCap"]
+layout_mode = 2
+theme_type_variation = &"Title"
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="Root/PromptCenter/PromptPanel/PromptRow"]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Layani"
