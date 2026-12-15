@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cat.gd" id="1_se5fe"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/cat/catie_frames.tres" id="2_t8pth"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7vi38"]
+size = Vector2(10, 12)
+
+[node name="Cat" type="CharacterBody2D" unique_id=522478825]
+motion_mode = 1
+script = ExtResource("1_se5fe")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2005256011]
+sprite_frames = ExtResource("2_t8pth")
+animation = &"walk_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1171970223]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_7vi38")
