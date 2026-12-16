@@ -1,7 +1,8 @@
 extends Node
 
 # Permanent regression test for the reference layout geometry.
-# Checkout spans x224..288, y48..106. Gondolas are 44x43, fridges 30x37,
+# Checkout spans x208..304, y55..106 (counter top y70..106, tray on the
+# left, equipment block on the right). Gondolas are 44x43, fridges 30x37,
 # and the bread shelf is 52x57. Run:
 # Godot --headless --path . tests/collision_test.tscn
 
@@ -68,21 +69,26 @@ func _ready() -> void:
 	var p := await _drive(cat, Vector2(256, 150), "move_up", 1.2)
 	_check(p.y > 108.0 and p.y < 124.0, "checkout front stops cat at y=%s (bottom 106)" % p.y)
 
-	p = await _drive(cat, Vector2(246, 26), "move_down", 1.2)
-	_check(p.y > 32.0 and p.y < 48.0, "checkout back block stops cat at y=%s (top 47)" % p.y)
+	p = await _drive(cat, Vector2(281, 26), "move_down", 1.2)
+	_check(p.y > 42.0 and p.y < 52.0, "checkout equipment stops cat at y=%s (top 55)" % p.y)
+	_check(await _near(shop, p), "prompt triggers behind equipment")
 
-	p = await _drive(cat, Vector2(278, 30), "move_down", 1.2)
-	_check(p.y > 62.0 and p.y < 78.0, "checkout back-right stops cat at y=%s (top 78)" % p.y)
-	_check(await _near(shop, p), "prompt triggers at back-right stop")
+	p = await _drive(cat, Vector2(226, 30), "move_down", 1.2)
+	_check(p.y > 53.0 and p.y < 63.0, "checkout tray stops cat at y=%s (top 66)" % p.y)
+	_check(await _near(shop, p), "prompt triggers behind tray")
+
+	p = await _drive(cat, Vector2(256, 30), "move_down", 1.2)
+	_check(p.y > 57.0 and p.y < 67.0, "checkout counter top stops cat at y=%s (top 70)" % p.y)
+	_check(await _near(shop, p), "prompt triggers behind counter top")
 
 	p = await _drive(cat, Vector2(180, 92), "move_right", 1.2)
-	_check(p.x > 205.0 and p.x < 224.0, "checkout west stops cat at x=%s (left 224)" % p.x)
+	_check(p.x > 198.0 and p.x < 208.0, "checkout west stops cat at x=%s (left 208)" % p.x)
 
-	p = await _drive(cat, Vector2(190, 60), "move_right", 1.2)
-	_check(p.x > 212.0 and p.x < 229.0, "checkout back-block west stops cat at x=%s (left 229)" % p.x)
+	p = await _drive(cat, Vector2(250, 68), "move_right", 1.2)
+	_check(p.x > 254.0 and p.x < 264.0, "checkout equipment west stops cat at x=%s (left 264)" % p.x)
 
 	p = await _drive(cat, Vector2(330, 92), "move_left", 1.2)
-	_check(p.x > 288.0 and p.x < 305.0, "checkout east stops cat at x=%s (right 288)" % p.x)
+	_check(p.x > 304.0 and p.x < 314.0, "checkout east stops cat at x=%s (right 304)" % p.x)
 
 	p = await _drive(cat, Vector2(144, 205), "move_up", 1.2)
 	_check(p.y > 182.0 and p.y < 198.0, "mid-left gondola stops cat at y=%s (bottom 181)" % p.y)
@@ -102,7 +108,7 @@ func _ready() -> void:
 	p = await _drive(cat, Vector2(56, 105), "move_up", 1.2)
 	_check(p.y > 73.0 and p.y < 88.0, "bread shelf stops cat at y=%s (bottom 72)" % p.y)
 
-	_check(await _near(shop, Vector2(246, 39)), "prompt triggers behind monitor")
+	_check(await _near(shop, Vector2(281, 47)), "prompt triggers behind equipment (direct)")
 
 	if _fails.is_empty():
 		print("COLLISION_OK")

@@ -128,7 +128,7 @@ func _run() -> void:
 
 	# The cat must walk around the checkout and behind it before serving:
 	# left into the open lane, up beside the counter, then right behind it.
-	var walked_left := await _hold_until(func() -> bool: return cat.global_position.x <= 208.0, "move_left", 5000)
+	var walked_left := await _hold_until(func() -> bool: return cat.global_position.x <= 196.0, "move_left", 5000)
 	var walked_up := await _hold_until(func() -> bool: return cat.global_position.y <= 45.0, "move_up", 8000)
 	var walked_behind := await _hold_until(func() -> bool: return shop._player_near, "move_right", 5000)
 	_check(walked_left and walked_up and walked_behind, "cat walks behind the counter")

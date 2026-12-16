@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dk0rss6jxd2ka" path="res://assets/environment/props/checkout_front.png" id="10_checkout_front"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_interact"]
-size = Vector2(64, 48)
+size = Vector2(96, 36)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2fc2m"]
 size = Vector2(512, 16)
@@ -26,10 +26,13 @@ size = Vector2(16, 288)
 size = Vector2(16, 288)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m4ofw"]
-size = Vector2(64, 28)
+size = Vector2(96, 36)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_counter_back"]
 size = Vector2(34, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_counter_tray"]
+size = Vector2(27, 15)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_shelf"]
 size = Vector2(52, 57)
@@ -97,20 +100,20 @@ flip_h = true
 texture = ExtResource("7_gondola")
 
 [node name="CheckoutBack" type="Sprite2D" parent="." unique_id=1792394419]
-position = Vector2(256, 61)
+position = Vector2(256, 70)
 texture = ExtResource("8_checkout_back")
 
 [node name="Cat" parent="." unique_id=522478825 instance=ExtResource("2_1l46r")]
 position = Vector2(256, 176)
 
 [node name="CheckoutFront" type="Sprite2D" parent="." unique_id=677421826]
-position = Vector2(256, 90)
+position = Vector2(256, 96)
 texture = ExtResource("10_checkout_front")
 
 [node name="Customers" type="Node2D" parent="." unique_id=905518377]
 
 [node name="InteractionArea" type="Area2D" parent="." unique_id=1873926541]
-position = Vector2(256, 58)
+position = Vector2(256, 52)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1047293182]
 shape = SubResource("RectangleShape2D_interact")
@@ -134,12 +137,16 @@ position = Vector2(504, 160)
 shape = SubResource("RectangleShape2D_y6sft")
 
 [node name="Counter" type="CollisionShape2D" parent="Colliders" unique_id=1325545936]
-position = Vector2(256, 92)
+position = Vector2(256, 88)
 shape = SubResource("RectangleShape2D_m4ofw")
 
 [node name="CounterBack" type="CollisionShape2D" parent="Colliders" unique_id=663668088]
-position = Vector2(246, 60)
+position = Vector2(281, 68)
 shape = SubResource("RectangleShape2D_counter_back")
+
+[node name="CounterTray" type="CollisionShape2D" parent="Colliders"]
+position = Vector2(226, 74)
+shape = SubResource("RectangleShape2D_counter_tray")
 
 [node name="ShelfTop" type="CollisionShape2D" parent="Colliders" unique_id=116851917]
 position = Vector2(56, 44)

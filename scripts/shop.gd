@@ -7,7 +7,7 @@ const OrderFactory = preload("res://scripts/order_factory.gd")
 
 const CUSTOMERS_PER_SESSION := 5
 const CUSTOMER_SPAWN := Vector2(256, 336)
-# Directly in front of the checkout (checkout spans x 224..288, y 48..106),
+# Directly in front of the checkout (checkout spans x 208..304, y 55..106),
 # centered on it and just below its front edge so the customer stands at the till.
 const CUSTOMER_SPOT := Vector2(256, 118)
 const CUSTOMER_TINTS: Array[Color] = [
