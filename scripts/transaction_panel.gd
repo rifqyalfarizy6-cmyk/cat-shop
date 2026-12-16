@@ -4,9 +4,17 @@ signal transaction_completed(amount: int)
 
 const OrderFactory = preload("res://scripts/order_factory.gd")
 
-const COLOR_MUTED := Color(0.627451, 0.67451, 0.772549, 1)
-const COLOR_WRONG := Color(1, 0.85098, 0.619608, 1)
-const COLOR_OK := Color(0.721569, 1, 0.780392, 1)
+# Light "shop counter" palette: cream paper, dark ink, green and orange accents.
+const COLOR_INK := Color(0.227451, 0.180392, 0.156863, 1)
+const COLOR_MUTED := Color(0.486275, 0.415686, 0.360784, 1)
+const COLOR_WRONG := Color(0.603922, 0.290196, 0.0705882, 1)
+const COLOR_OK := Color(0.184314, 0.478431, 0.227451, 1)
+const BG_NEUTRAL := Color(0.94902, 0.909804, 0.843137, 1)
+const BORDER_NEUTRAL := Color(0.788235, 0.717647, 0.611765, 1)
+const BG_WRONG := Color(0.992157, 0.921569, 0.827451, 1)
+const BORDER_WRONG := Color(0.878431, 0.545098, 0.176471, 1)
+const BG_OK := Color(0.890196, 0.956863, 0.862745, 1)
+const BORDER_OK := Color(0.419608, 0.72549, 0.309804, 1)
 
 @onready var _order_rows: VBoxContainer = $Root/Center/Panel/Content/Receipt/ReceiptBox/OrderRows
 @onready var _total_name: Label = $Root/Center/Panel/Content/Receipt/ReceiptBox/TotalRow/TotalName
@@ -62,7 +70,7 @@ func _build_question(order: Dictionary) -> void:
 	_solved = false
 	for button in _answer_buttons:
 		button.disabled = false
-	_set_feedback("Pilih jawaban yang benar.", COLOR_MUTED, Color(0.0627451, 0.0862745, 0.141176, 1), Color(0.14902, 0.188235, 0.290196, 1))
+	_set_feedback("Pilih jawaban yang benar.", COLOR_MUTED, BG_NEUTRAL, BORDER_NEUTRAL)
 
 	_apply_order(order if not order.is_empty() else OrderFactory.create(_rng))
 	_build_options()
@@ -100,10 +108,12 @@ func _make_row(name_text: String, value_text: String) -> HBoxContainer:
 	name_label.text = name_text
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_label.theme_type_variation = &"Muted"
+	name_label.add_theme_color_override("font_color", COLOR_MUTED)
 
 	var value_label := Label.new()
 	value_label.text = value_text
 	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	value_label.add_theme_color_override("font_color", COLOR_INK)
 
 	row.add_child(name_label)
 	row.add_child(value_label)
@@ -144,15 +154,15 @@ func _show_wrong_feedback() -> void:
 		_set_feedback(
 			"Belum tepat. %s" % _hint,
 			COLOR_WRONG,
-			Color(0.203922, 0.137255, 0.0784314, 1),
-			Color(0.788235, 0.541176, 0.227451, 1)
+			BG_WRONG,
+			BORDER_WRONG
 		)
 	else:
 		_set_feedback(
 			"Belum tepat. %s" % _steps,
 			COLOR_WRONG,
-			Color(0.203922, 0.137255, 0.0784314, 1),
-			Color(0.788235, 0.541176, 0.227451, 1)
+			BG_WRONG,
+			BORDER_WRONG
 		)
 
 
@@ -164,8 +174,8 @@ func _resolve() -> void:
 	_set_feedback(
 		"Benar! +%d koin" % _reward,
 		COLOR_OK,
-		Color(0.0784314, 0.188235, 0.121569, 1),
-		Color(0.372549, 0.74902, 0.478431, 1)
+		BG_OK,
+		BORDER_OK
 	)
 	await get_tree().create_timer(0.9).timeout
 	if not is_inside_tree():
