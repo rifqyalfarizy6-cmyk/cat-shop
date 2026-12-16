@@ -150,6 +150,8 @@ Urutan layer UI dari bawah ke atas: panel transaksi (10), HUD (20), ringkasan (3
 
 Bagian ini saya tulis khusus buat kamu yang baru masuk. Tidak perlu baca seluruh README, cukup bagian ini dan bagian "Soal dan angka" kalau mau mengubah isi.
 
+Panduan langkah demi langkah untuk bekerja lewat github.com ada di [CONTRIBUTING.md](CONTRIBUTING.md). Status terbaru ada di [docs/PROGRESS.md](docs/PROGRESS.md), dan daftar tugas yang bisa diambil ada di [docs/TASKS.md](docs/TASKS.md).
+
 ### Yang paling aman dikerjakan
 
 1. **Aset gambar.** Ikon item 16x16 untuk ikan, susu, roti, dan apel. Varian customer (warna atau aksesori berbeda). Tile interior kalau mau toko terlihat lebih hidup.
