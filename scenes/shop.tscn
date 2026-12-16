@@ -52,7 +52,7 @@ tile_map_data = PackedByteArray("AAAPAAcAAgAAAAAAAAAQAAcAAgABAAAAAAARAAcAAgABAAA
 tile_set = ExtResource("1_xfvoa")
 
 [node name="Rug" type="Sprite2D" parent="."]
-position = Vector2(312, 168)
+position = Vector2(288, 164)
 texture = ExtResource("4_rug")
 
 [node name="Register" type="Sprite2D" parent="."]
