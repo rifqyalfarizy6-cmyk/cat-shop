@@ -14,7 +14,8 @@ Yang sudah bisa dipakai:
 
 - Layar judul dengan tombol MULAI.
 - Toko yang lebih luas dari layar. Kamera mengikuti Catie dengan batas ruangan, jadi pemain bisa berkeliling tanpa kehilangan tokonya.
-- Pintu oranye di dinding kanan. Customer masuk lewat pintu itu, berjalan ke konter, lalu pergi lagi setelah dilayani.
+- Pintu oranye di dinding bawah tengah, seperti referensi interior. Customer masuk lewat pintu itu, berjalan lurus ke konter, lalu pergi lagi setelah dilayani.
+- Tata letak mengikuti referensi interior: rak roti di pojok kiri atas, kulkas di kanan atas dan menempel dinding kiri/kanan tengah, kasir di atas tengah, dan empat rak gondola (2x2) di tengah dan bawah toko.
 - Meja kasir checkout (_monitor, scanner, keranjang roti). Customer berdiri tepat di sisi depannya; Catie harus berjalan ke sisi belakang dulu sebelum bisa melayani. Rak, gondola, dan kulkasnya memakai aset baru dari `ASSET interior.png` yang sudah dipotong dan dikecilkan di `assets/environment/props/`.
 - Sesi berisi 5 pelanggan. Bubble percakapan customer menyebut pesanannya, misalnya "Ini 3 ekor ikan. Totalnya berapa ya?".
 - Panel transaksi berisi struk dua kolom dan tiga pilihan jawaban.
@@ -80,7 +81,7 @@ Catie dibekukan saat panel transaksi, layar judul, atau ringkasan terbuka. Ini s
 ## Alur main
 
 1. Game dibuka, layar judul muncul. Tekan `E`, `Enter`, `Spasi`, atau klik MULAI.
-2. Customer pertama masuk lewat pintu di dinding kanan, berjalan ke sisi depan konter, lalu berhenti di atas karpet.
+2. Customer pertama masuk lewat pintu oranye di dinding bawah tengah, berjalan lurus ke sisi depan konter, lalu berhenti di atas karpet.
 3. Catie mulai di depan konter. Jalan memutar ke sisi belakang konter. Prompt `E - LAYANI` hanya muncul di sana, saat ada customer yang menunggu.
 4. Tekan `E`. Panel transaksi terbuka dan menampilkan pesanan customer tersebut.
 5. Pilih satu dari tiga jawaban. Bisa pakai tombol angka atau klik.

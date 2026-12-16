@@ -6,10 +6,10 @@ const CustomerScene = preload("res://scenes/customer.tscn")
 const OrderFactory = preload("res://scripts/order_factory.gd")
 
 const CUSTOMERS_PER_SESSION := 5
-const CUSTOMER_SPAWN := Vector2(528, 224)
-# Directly in front of the counter (counter spans x 240..336, y 112..128),
+const CUSTOMER_SPAWN := Vector2(256, 336)
+# Directly in front of the checkout (checkout spans x 224..288, y 48..106),
 # centered on it and just below its front edge so the customer stands at the till.
-const CUSTOMER_SPOT := Vector2(288, 140)
+const CUSTOMER_SPOT := Vector2(256, 118)
 const CUSTOMER_TINTS: Array[Color] = [
 	Color(1, 1, 1, 1),
 	Color(1, 0.88, 0.9, 1),

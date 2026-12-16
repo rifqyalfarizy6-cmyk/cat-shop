@@ -6,9 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://kyb5eytc4chr" path="res://assets/environment/props/rug.png" id="4_rug"]
 [ext_resource type="Texture2D" uid="uid://ddoc8grxl8fdj" path="res://assets/environment/props/shelf_bread.png" id="6_shelf"]
 [ext_resource type="Texture2D" uid="uid://bug78alp2s3f8" path="res://assets/environment/props/gondola_drinks.png" id="7_gondola"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/checkout_back.png" id="8_checkout_back"]
-[ext_resource type="Texture2D" path="res://assets/environment/props/checkout_front.png" id="10_checkout_front"]
+[ext_resource type="Texture2D" uid="uid://stpe3b1l5i72" path="res://assets/environment/props/checkout_back.png" id="8_checkout_back"]
 [ext_resource type="Texture2D" uid="uid://dqty72no8feif" path="res://assets/environment/props/fridge_double.png" id="9_fridge"]
+[ext_resource type="Texture2D" uid="uid://dk0rss6jxd2ka" path="res://assets/environment/props/checkout_front.png" id="10_checkout_front"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_interact"]
 size = Vector2(64, 48)
@@ -51,48 +51,64 @@ tile_map_data = PackedByteArray("AAABAAEAAAAAAAAAAAACAAEAAAABAAAAAAADAAEAAAAAAAA
 tile_set = ExtResource("1_xfvoa")
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=1501004209]
-tile_map_data = PackedByteArray("AAAAAAAAAQAEAAAAAAABAAAAAQAAAAAAAAACAAAAAQAAAAAAAAADAAAAAQAAAAAAAAAEAAAAAQAAAAAAAAAFAAAAAQAAAAAAAAAGAAAAAQAAAAAAAAAHAAAAAQAAAAAAAAAIAAAAAQAAAAAAAAAJAAAAAQAAAAAAAAAKAAAAAQAAAAAAAAALAAAAAQAAAAAAAAAMAAAAAQAAAAAAAAANAAAAAQAAAAAAAAAOAAAAAQAAAAAAAAAPAAAAAQAAAAAAAAAQAAAAAQAAAAAAAAARAAAAAQAAAAAAAAASAAAAAQAAAAAAAAATAAAAAQAAAAAAAAAUAAAAAQAAAAAAAAAVAAAAAQAAAAAAAAAWAAAAAQAAAAAAAAAXAAAAAQAAAAAAAAAYAAAAAQAAAAAAAAAZAAAAAQAAAAAAAAAaAAAAAQAAAAAAAAAbAAAAAQAAAAAAAAAcAAAAAQAAAAAAAAAdAAAAAQAAAAAAAAAeAAAAAQAAAAAAAAAfAAAAAQAFAAAAAAAAABMAAQAGAAAAAAABABMAAQABAAAAAAACABMAAQABAAAAAAADABMAAQABAAAAAAAEABMAAQABAAAAAAAFABMAAQABAAAAAAAGABMAAQABAAAAAAAHABMAAQABAAAAAAAIABMAAQABAAAAAAAJABMAAQABAAAAAAAKABMAAQABAAAAAAALABMAAQABAAAAAAAMABMAAQABAAAAAAANABMAAQABAAAAAAAOABMAAQABAAAAAAAPABMAAQABAAAAAAAQABMAAQABAAAAAAARABMAAQABAAAAAAASABMAAQABAAAAAAATABMAAQABAAAAAAAUABMAAQABAAAAAAAVABMAAQABAAAAAAAWABMAAQABAAAAAAAXABMAAQABAAAAAAAYABMAAQABAAAAAAAZABMAAQABAAAAAAAaABMAAQABAAAAAAAbABMAAQABAAAAAAAcABMAAQABAAAAAAAdABMAAQABAAAAAAAeABMAAQABAAAAAAAfABMAAQAHAAAAAAAAAAEAAQACAAAAAAAfAAEAAQADAAAAAAAAAAIAAQACAAAAAAAfAAIAAQADAAAAAAAAAAMAAQACAAAAAAAfAAMAAQADAAAAAAAAAAQAAQACAAAAAAAfAAQAAQADAAAAAAAAAAUAAQACAAAAAAAfAAUAAQADAAAAAAAAAAYAAQACAAAAAAAfAAYAAQADAAAAAAAAAAcAAQACAAAAAAAfAAcAAQADAAAAAAAAAAgAAQACAAAAAAAfAAgAAQADAAAAAAAAAAkAAQACAAAAAAAfAAkAAQADAAAAAAAAAAoAAQACAAAAAAAfAAoAAQADAAAAAAAAAAsAAQACAAAAAAAfAAsAAQADAAAAAAAAAAwAAQACAAAAAAAfAAwAAQADAAAAAAAAAA0AAQACAAAAAAAAAA4AAQACAAAAAAAAAA8AAQACAAAAAAAfAA8AAQADAAAAAAAAABAAAQACAAAAAAAfABAAAQADAAAAAAAAABEAAQACAAAAAAAfABEAAQADAAAAAAAAABIAAQACAAAAAAAfABIAAQADAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAQAEAAAAAAABAAAAAQAAAAAAAAACAAAAAQAAAAAAAAADAAAAAQAAAAAAAAAEAAAAAQAAAAAAAAAFAAAAAQAAAAAAAAAGAAAAAQAAAAAAAAAHAAAAAQAAAAAAAAAIAAAAAQAAAAAAAAAJAAAAAQAAAAAAAAAKAAAAAQAAAAAAAAALAAAAAQAAAAAAAAAMAAAAAQAAAAAAAAANAAAAAQAAAAAAAAAOAAAAAQAAAAAAAAAPAAAAAQAAAAAAAAAQAAAAAQAAAAAAAAARAAAAAQAAAAAAAAASAAAAAQAAAAAAAAATAAAAAQAAAAAAAAAUAAAAAQAAAAAAAAAVAAAAAQAAAAAAAAAWAAAAAQAAAAAAAAAXAAAAAQAAAAAAAAAYAAAAAQAAAAAAAAAZAAAAAQAAAAAAAAAaAAAAAQAAAAAAAAAbAAAAAQAAAAAAAAAcAAAAAQAAAAAAAAAdAAAAAQAAAAAAAAAeAAAAAQAAAAAAAAAfAAAAAQAFAAAAAAAAABMAAQAGAAAAAAABABMAAQABAAAAAAACABMAAQABAAAAAAADABMAAQABAAAAAAAEABMAAQABAAAAAAAFABMAAQABAAAAAAAGABMAAQABAAAAAAAHABMAAQABAAAAAAAIABMAAQABAAAAAAAJABMAAQABAAAAAAAKABMAAQABAAAAAAALABMAAQABAAAAAAAMABMAAQABAAAAAAANABMAAQABAAAAAAAOABMAAQABAAAAAAAPABMA//////////8QABMA//////////8RABMAAQABAAAAAAASABMAAQABAAAAAAATABMAAQABAAAAAAAUABMAAQABAAAAAAAVABMAAQABAAAAAAAWABMAAQABAAAAAAAXABMAAQABAAAAAAAYABMAAQABAAAAAAAZABMAAQABAAAAAAAaABMAAQABAAAAAAAbABMAAQABAAAAAAAcABMAAQABAAAAAAAdABMAAQABAAAAAAAeABMAAQABAAAAAAAfABMAAQAHAAAAAAAAAAEAAQACAAAAAAAfAAEAAQADAAAAAAAAAAIAAQACAAAAAAAfAAIAAQADAAAAAAAAAAMAAQACAAAAAAAfAAMAAQADAAAAAAAAAAQAAQACAAAAAAAfAAQAAQADAAAAAAAAAAUAAQACAAAAAAAfAAUAAQADAAAAAAAAAAYAAQACAAAAAAAfAAYAAQADAAAAAAAAAAcAAQACAAAAAAAfAAcAAQADAAAAAAAAAAgAAQACAAAAAAAfAAgAAQADAAAAAAAAAAkAAQACAAAAAAAfAAkAAQADAAAAAAAAAAoAAQACAAAAAAAfAAoAAQADAAAAAAAAAAsAAQACAAAAAAAfAAsAAQADAAAAAAAAAAwAAQACAAAAAAAfAAwAAQADAAAAAAAAAA0AAQACAAAAAAAAAA4AAQACAAAAAAAAAA8AAQACAAAAAAAfAA8AAQADAAAAAAAAABAAAQACAAAAAAAfABAAAQADAAAAAAAAABEAAQACAAAAAAAfABEAAQADAAAAAAAAABIAAQACAAAAAAAfABIAAQADAAAAAAAfAA0AAQADAAAAAAAfAA4AAQADAAAAAAA=")
 tile_set = ExtResource("1_xfvoa")
 
 [node name="Props" type="TileMapLayer" parent="." unique_id=787595067]
-tile_map_data = PackedByteArray("AAAdAA0AAwAAAAAAAAAeAA0AAwABAAAAAAAfAA0ABAAAAAAAAAAfAA4ABAABAAAAAAAdAAEABQAFAAAAAAABABEABQAFAAAAAAAdABEABQAFAAAAAAANAAAABQAGAAAAAAAUAAAABQAHAAAAAAA=")
+tile_map_data = PackedByteArray("AAAdAAEABQAFAAAAAAABABEABQAFAAAAAAAdABEABQAFAAAAAAAPABIAAwABAAAAAAAQABIAAwAAAAAAAAAPABMABAAAAAAAAAAQABMABAABAAAAAAAPAAAABQAGAAAAAAAbAAAABQAHAAAAAAA=")
 tile_set = ExtResource("1_xfvoa")
 
 [node name="Rug" type="Sprite2D" parent="." unique_id=1392477858]
-position = Vector2(288, 164)
+position = Vector2(256, 142)
 texture = ExtResource("4_rug")
 
 [node name="ShelfBread" type="Sprite2D" parent="." unique_id=1321166433]
-position = Vector2(96, 46)
+position = Vector2(56, 44)
 texture = ExtResource("6_shelf")
 
 [node name="FridgeDouble" type="Sprite2D" parent="." unique_id=232508796]
-position = Vector2(440, 52)
+position = Vector2(448, 35)
+texture = ExtResource("9_fridge")
+
+[node name="FridgeDouble2" type="Sprite2D" parent="." unique_id=765882868]
+position = Vector2(32, 176)
+texture = ExtResource("9_fridge")
+
+[node name="FridgeDouble3" type="Sprite2D" parent="." unique_id=1607187608]
+position = Vector2(480, 176)
 texture = ExtResource("9_fridge")
 
 [node name="GondolaIsland" type="Sprite2D" parent="." unique_id=39765717]
-position = Vector2(96, 155)
+position = Vector2(144, 160)
 texture = ExtResource("7_gondola")
 
 [node name="GondolaIsland2" type="Sprite2D" parent="." unique_id=1297573567]
-position = Vector2(224, 211)
+position = Vector2(368, 160)
 texture = ExtResource("7_gondola")
 
-[node name="CheckoutBack" type="Sprite2D" parent="."]
-position = Vector2(288, 83)
+[node name="GondolaIsland3" type="Sprite2D" parent="."]
+position = Vector2(144, 236)
+texture = ExtResource("7_gondola")
+
+[node name="GondolaIsland4" type="Sprite2D" parent="."]
+position = Vector2(368, 236)
+texture = ExtResource("7_gondola")
+
+[node name="CheckoutBack" type="Sprite2D" parent="." unique_id=1792394419]
+position = Vector2(256, 61)
 texture = ExtResource("8_checkout_back")
 
 [node name="Cat" parent="." unique_id=522478825 instance=ExtResource("2_1l46r")]
-position = Vector2(288, 176)
+position = Vector2(256, 176)
 
-[node name="CheckoutFront" type="Sprite2D" parent="."]
-position = Vector2(288, 112)
+[node name="CheckoutFront" type="Sprite2D" parent="." unique_id=677421826]
+position = Vector2(256, 90)
 texture = ExtResource("10_checkout_front")
 
 [node name="Customers" type="Node2D" parent="." unique_id=905518377]
 
 [node name="InteractionArea" type="Area2D" parent="." unique_id=1873926541]
-position = Vector2(288, 80)
+position = Vector2(256, 58)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1047293182]
 shape = SubResource("RectangleShape2D_interact")
@@ -116,27 +132,43 @@ position = Vector2(504, 160)
 shape = SubResource("RectangleShape2D_y6sft")
 
 [node name="Counter" type="CollisionShape2D" parent="Colliders" unique_id=1325545936]
-position = Vector2(288, 114)
+position = Vector2(256, 92)
 shape = SubResource("RectangleShape2D_m4ofw")
 
 [node name="CounterBack" type="CollisionShape2D" parent="Colliders" unique_id=663668088]
-position = Vector2(278, 82)
+position = Vector2(246, 60)
 shape = SubResource("RectangleShape2D_counter_back")
 
 [node name="ShelfTop" type="CollisionShape2D" parent="Colliders" unique_id=116851917]
-position = Vector2(96, 46)
+position = Vector2(56, 44)
 shape = SubResource("RectangleShape2D_shelf")
 
 [node name="ShelfIsland" type="CollisionShape2D" parent="Colliders" unique_id=434741828]
-position = Vector2(96, 155)
+position = Vector2(144, 160)
 shape = SubResource("RectangleShape2D_island")
 
 [node name="ShelfIsland2" type="CollisionShape2D" parent="Colliders" unique_id=1651887807]
-position = Vector2(224, 211)
+position = Vector2(368, 160)
+shape = SubResource("RectangleShape2D_island")
+
+[node name="ShelfIsland3" type="CollisionShape2D" parent="Colliders"]
+position = Vector2(144, 236)
+shape = SubResource("RectangleShape2D_island")
+
+[node name="ShelfIsland4" type="CollisionShape2D" parent="Colliders"]
+position = Vector2(368, 236)
 shape = SubResource("RectangleShape2D_island")
 
 [node name="Fridge" type="CollisionShape2D" parent="Colliders" unique_id=707871782]
-position = Vector2(440, 52)
+position = Vector2(448, 35)
+shape = SubResource("RectangleShape2D_fridge")
+
+[node name="Fridge2" type="CollisionShape2D" parent="Colliders" unique_id=42369807]
+position = Vector2(32, 176)
+shape = SubResource("RectangleShape2D_fridge")
+
+[node name="Fridge3" type="CollisionShape2D" parent="Colliders" unique_id=731942047]
+position = Vector2(480, 176)
 shape = SubResource("RectangleShape2D_fridge")
 
 [node name="PlantTopRight" type="CollisionShape2D" parent="Colliders" unique_id=1138216998]

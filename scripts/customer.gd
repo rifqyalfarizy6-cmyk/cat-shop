@@ -6,7 +6,7 @@ signal arrived
 signal left
 
 const WALK_SPEED := 64.0
-const LEAVE_TARGET := Vector2(528, 224)
+const LEAVE_TARGET := Vector2(256, 336)
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _bubble: Control = $Bubble

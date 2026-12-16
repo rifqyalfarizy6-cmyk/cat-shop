@@ -8,9 +8,10 @@ Commit stabil terakhir: commit terbaru di `main` (lihat `git log -1`).
 
 - Layar judul dengan tombol MULAI, bisa lewat tombol E, Enter, Spasi, atau klik.
 - Toko diperluas menjadi 512x320 piksel dengan kamera yang mengikuti Catie dan batas di tepi ruangan.
-- Pintu oranye di dinding kanan, karpet, tanaman, jam, dan poster.
+- Pintu oranye di dinding bawah tengah (seperti referensi interior), karpet, tanaman, jam di atas kasir, dan poster di atas kulkas kanan atas.
 - Rak roti/snack, dua rak gondola minuman, kulkas pintu ganda, dan meja kasir checkout memakai aset baru `ASSET interior.png` (dipotong per aset, background dihapus, dikecilkan ke skala game; file hasil di `assets/environment/props/`). Lantai, dinding, dan pintu tetap memakai tile lama karena tidak ada pasangannya di sheet aset itu.
-- Meja kasir checkout punya collider dan menggantikan konter tile + register lama. Customer berjalan dari pintu dan berdiri tepat di depan meja kasir; Catie harus ke sisi belakang untuk memunculkan prompt.
+- Tata letak mengikuti referensi interior: rak roti di pojok kiri atas, kulkas di kanan atas serta menempel dinding kiri dan kanan tengah, meja kasir di atas tengah, dan empat rak gondola (2x2) di tengah dan bawah toko.
+- Meja kasir checkout punya collider dan menggantikan konter tile + register lama. Customer berjalan dari pintu bawah dan berdiri tepat di depan meja kasir; Catie harus ke sisi belakang untuk memunculkan prompt.
 - Sesi 5 pelanggan dengan progres `Pelanggan n/5` di HUD.
 - Customer masuk, menunggu dengan bubble percakapan, lalu pergi setelah dilayani.
 - Panel transaksi dengan struk dua kolom dan tiga pilihan jawaban.
@@ -39,8 +40,8 @@ Commit stabil terakhir: commit terbaru di `main` (lihat `git log -1`).
 ## Masalah yang diketahui
 
 - Customer masih memakai sprite Catie dengan tint warna berbeda.
-- Bubble customer sengaja diletakkan di kanan customer supaya tidak menutup konter. Kalau kalimatnya terlalu panjang, bubble bisa keluar dari tepi layar saat kamera sedang di batas.
-- Meja konter masih satu baris tile. Kalau nanti ingin konter lebih tebal, perlu tile dan collider baru.
+- Bubble customer sengaja diletakkan di kiri customer supaya tidak menutup Catie yang berdiri di belakang kasir. Kalau kalimatnya terlalu panjang, bubble bisa keluar dari tepi layar saat kamera sedang di batas.
+- Gondola baris bawah memakai sprite gondola minuman yang sama dengan baris tengah, karena belum ada aset rak sayur seperti di referensi.
 - Folder `build/` tidak masuk repository, jadi build harus dibuat sendiri atau diunduh dari Releases.
 - Project masih berada di folder OneDrive. Sinkronisasi sebaiknya dipause saat mengerjakan atau build.
 - Belum ada CI. Smoke test dijalankan manual sebelum push.
