@@ -233,6 +233,12 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
 text = "3  15 koin"
 
+[node name="AnswerHint" type="Label" parent="Root/Center/Panel/Content"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Tekan 1/2/3 atau klik"
+horizontal_alignment = 1
+
 [node name="FeedbackBox" type="PanelContainer" parent="Root/Center/Panel/Content"]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
