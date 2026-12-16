@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdtrlh7uw6csb"
-path="res://.godot/imported/register.png-7acb33f2e306e8ca2143d19601a04f43.ctex"
+uid="uid://ddoc8grxl8fdj"
+path="res://.godot/imported/shelf_bread.png-2abf544cb9568b5767c589b05f69adc0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/environment/props/register.png"
-dest_files=["res://.godot/imported/register.png-7acb33f2e306e8ca2143d19601a04f43.ctex"]
+source_file="res://assets/environment/props/shelf_bread.png"
+dest_files=["res://.godot/imported/shelf_bread.png-2abf544cb9568b5767c589b05f69adc0.ctex"]
 
 [params]
 

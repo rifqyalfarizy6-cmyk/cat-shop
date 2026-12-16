@@ -8,8 +8,9 @@ Commit stabil terakhir: commit terbaru di `main` (lihat `git log -1`).
 
 - Layar judul dengan tombol MULAI, bisa lewat tombol E, Enter, Spasi, atau klik.
 - Toko diperluas menjadi 512x320 piksel dengan kamera yang mengikuti Catie dan batas di tepi ruangan.
-- Pintu oranye di dinding kanan, karpet, rak, kulkas, tanaman, jam, dan poster. Semua digambar sendiri dengan palet dari referensi interior.
-- Konter punya register dan collider. Customer berjalan dari pintu ke sisi depan konter; Catie harus ke sisi belakang untuk memunculkan prompt.
+- Pintu oranye di dinding kanan, karpet, tanaman, jam, dan poster.
+- Rak roti/snack, dua rak gondola minuman, kulkas pintu ganda, dan meja kasir checkout memakai aset baru `ASSET interior.png` (dipotong per aset, background dihapus, dikecilkan ke skala game; file hasil di `assets/environment/props/`). Lantai, dinding, dan pintu tetap memakai tile lama karena tidak ada pasangannya di sheet aset itu.
+- Meja kasir checkout punya collider dan menggantikan konter tile + register lama. Customer berjalan dari pintu dan berdiri tepat di depan meja kasir; Catie harus ke sisi belakang untuk memunculkan prompt.
 - Sesi 5 pelanggan dengan progres `Pelanggan n/5` di HUD.
 - Customer masuk, menunggu dengan bubble percakapan, lalu pergi setelah dilayani.
 - Panel transaksi dengan struk dua kolom dan tiga pilihan jawaban.

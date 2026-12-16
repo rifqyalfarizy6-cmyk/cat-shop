@@ -15,7 +15,7 @@ Yang sudah bisa dipakai:
 - Layar judul dengan tombol MULAI.
 - Toko yang lebih luas dari layar. Kamera mengikuti Catie dengan batas ruangan, jadi pemain bisa berkeliling tanpa kehilangan tokonya.
 - Pintu oranye di dinding kanan. Customer masuk lewat pintu itu, berjalan ke konter, lalu pergi lagi setelah dilayani.
-- Meja konter dengan register. Customer menunggu di sisi depan; Catie harus berjalan ke sisi belakang konter dulu sebelum bisa melayani.
+- Meja kasir checkout (_monitor, scanner, keranjang roti). Customer berdiri tepat di sisi depannya; Catie harus berjalan ke sisi belakang dulu sebelum bisa melayani. Rak, gondola, dan kulkasnya memakai aset baru dari `ASSET interior.png` yang sudah dipotong dan dikecilkan di `assets/environment/props/`.
 - Sesi berisi 5 pelanggan. Bubble percakapan customer menyebut pesanannya, misalnya "Ini 3 ekor ikan. Totalnya berapa ya?".
 - Panel transaksi berisi struk dua kolom dan tiga pilihan jawaban.
 - Tiga jenis soal: perkalian, penjumlahan, dan kembalian.
@@ -190,7 +190,7 @@ Kalau muncul `SMOKE_OK`, alur judul, sesi, transaksi, ringkasan, dan main lagi m
 
 Palet interior sekarang mengikuti referensi di `kebutuhan game/referensi interior.jpg`: krem `#ECDBC7` dan tan `#D2B497` untuk lantai, hijau `#6BB94F` untuk dinding, krem `#F2EEE6` untuk lis, dan biru abu `#6B7992` untuk konter. Aset referensi itu hanya dipakai sebagai arah warna dan proporsi, bukan untuk dicolak. UI memakai font Silkscreen ukuran 8. Kalau menambah teks, pakai ukuran kelipatan 8 supaya tetap tajam.
 
-Rug dan register adalah `Sprite2D` di `assets/environment/props/`, bukan tile. Kalau mau menambah dekorasi yang menempel di lantai atau konter, cara ini lebih gampang daripada menambah atlas baru.
+Karpet, rak, gondola, kulkas, dan meja kasir adalah `Sprite2D` di `assets/environment/props/`, bukan tile. Kalau mau menambah dekorasi yang menempel di lantai atau konter, cara ini lebih gampang daripada menambah atlas baru. Aset besar dari sheet seperti `ASSET interior.png` perlu dipotong per objek, background-nya dibuat transparan, lalu dikecilkan agar pas dengan skala 16px.
 
 Jangan mengubah viewport, stretch mode, atau filter tekstur. Pengaturan itu yang bikin seluruh game tetap pixel-perfect.
 
