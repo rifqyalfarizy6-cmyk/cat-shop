@@ -9,8 +9,8 @@ const WALK_SPEED := 42.0
 const LEAVE_TARGET_X := 296.0
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var _bubble: Control = $BubbleAnchor
-@onready var _bubble_label: Label = $BubbleAnchor/Bubble/BubbleLabel
+@onready var _bubble: Control = $Bubble
+@onready var _bubble_label: Label = $Bubble/BubbleLabel
 
 var _target := Vector2.ZERO
 var _state: String = "idle"
@@ -18,7 +18,7 @@ var _facing: String = "left"
 
 
 func setup(order: Dictionary, tint: Color, target: Vector2) -> void:
-	_bubble_label.text = String(order.get("summary", "Pesanan"))
+	_bubble_label.text = String(order.get("speech", "Pesanan"))
 	_sprite.modulate = tint
 	_target = target
 	_bubble.visible = false

@@ -74,8 +74,10 @@ func _run() -> void:
 	_check(labels_ok, "answer labels show only coin values")
 
 	var expected_reward: int = panel._reward
+	var order_speech: String = shop._order["speech"]
 	var order_summary: String = shop._order["summary"]
-	_check(shop._customer._bubble_label.text == order_summary, "bubble matches order")
+	_check(shop._customer._bubble_label.text == order_speech, "bubble matches order speech")
+	_check(order_speech.length() > order_summary.length(), "speech is conversational")
 
 	panel._on_answer_pressed(panel._correct_index)
 	await get_tree().create_timer(1.2).timeout

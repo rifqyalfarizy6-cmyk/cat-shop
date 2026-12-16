@@ -9,6 +9,18 @@ const ITEMS: Array[Dictionary] = [
 	{"name": "apel", "unit": "buah"},
 ]
 
+const TOTAL_SPEECH: Array[String] = [
+	"Ini %s. Totalnya berapa ya?",
+	"Tolong hitung %s, ya.",
+	"%s. Berapa totalnya?",
+]
+
+const CHANGE_SPEECH: Array[String] = [
+	"Saya bayar %d koin. Berapa kembaliannya?",
+	"Ini uang %d koin. Berapa kembaliannya?",
+	"Uang saya %d koin. Kembaliannya?",
+]
+
 
 static func create(rng: RandomNumberGenerator) -> Dictionary:
 	match rng.randi_range(0, 2):
@@ -20,6 +32,10 @@ static func create(rng: RandomNumberGenerator) -> Dictionary:
 			return _create_change(rng)
 
 
+static func _pick(rng: RandomNumberGenerator, options: Array[String]) -> String:
+	return options[rng.randi_range(0, options.size() - 1)]
+
+
 static func _create_multiplication(rng: RandomNumberGenerator) -> Dictionary:
 	var item: Dictionary = ITEMS[rng.randi_range(0, ITEMS.size() - 1)]
 	var quantity := rng.randi_range(2, 5)
@@ -28,9 +44,11 @@ static func _create_multiplication(rng: RandomNumberGenerator) -> Dictionary:
 	var parts: Array[String] = []
 	for i in quantity:
 		parts.append(str(price))
+	var summary := "%d %s %s" % [quantity, item.unit, item.name]
 	return {
 		"type": "multiply",
-		"summary": "%d %s %s" % [quantity, item.unit, item.name],
+		"summary": summary,
+		"speech": _pick(rng, TOTAL_SPEECH) % summary,
 		"rows": [
 			{"label": String(item.name).capitalize(), "value": "%d %s" % [quantity, item.unit]},
 			{"label": "Harga per %s" % String(item.unit), "value": "%d koin" % price},
@@ -54,9 +72,11 @@ static func _create_addition(rng: RandomNumberGenerator) -> Dictionary:
 	var first_price := rng.randi_range(2, 9)
 	var second_price := rng.randi_range(2, 9)
 	var answer := first_price + second_price
+	var summary := "%s + %s" % [first.name, second.name]
 	return {
 		"type": "add",
-		"summary": "%s + %s" % [first.name, second.name],
+		"summary": summary,
+		"speech": _pick(rng, TOTAL_SPEECH) % summary,
 		"rows": [
 			{"label": String(first.name).capitalize(), "value": "%d koin" % first_price},
 			{"label": String(second.name).capitalize(), "value": "%d koin" % second_price},
@@ -81,6 +101,7 @@ static func _create_change(rng: RandomNumberGenerator) -> Dictionary:
 	return {
 		"type": "change",
 		"summary": "Bayar %d koin" % paid,
+		"speech": _pick(rng, CHANGE_SPEECH) % paid,
 		"rows": [
 			{"label": "Total belanja", "value": "%d koin" % total},
 			{"label": "Uang dibayar", "value": "%d koin" % paid},

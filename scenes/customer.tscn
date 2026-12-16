@@ -26,20 +26,21 @@ script = ExtResource("1_customer")
 sprite_frames = ExtResource("2_frames")
 animation = &"walk_left"
 
-[node name="BubbleAnchor" type="CenterContainer" parent="."]
-offset_left = -30.0
-offset_top = -36.0
-offset_right = 30.0
-offset_bottom = -18.0
-mouse_filter = 2
-
-[node name="Bubble" type="PanelContainer" parent="BubbleAnchor"]
-layout_mode = 2
+[node name="Bubble" type="PanelContainer" parent="."]
+offset_left = -48.0
+offset_top = -16.0
+offset_right = 48.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bubble")
 
-[node name="BubbleLabel" type="Label" parent="BubbleAnchor/Bubble"]
+[node name="BubbleLabel" type="Label" parent="Bubble"]
+custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 theme = ExtResource("3_theme")
 theme_type_variation = &"Accent"
 text = "Pesanan"
+horizontal_alignment = 1
+autowrap_mode = 3

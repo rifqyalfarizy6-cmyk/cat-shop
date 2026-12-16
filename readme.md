@@ -39,7 +39,7 @@ Saat panel transaksi terbuka, Catie berhenti menerima input gerak sampai panel d
 
 Alur transaksi saat ini:
 
-1. Customer masuk, berjalan ke konter, lalu menunggu dengan bubble pesanan di atas kepalanya.
+1. Customer masuk, berjalan ke konter, lalu menunggu dengan bubble percakapan berisi pesanannya, misalnya "Ini 3 ekor ikan. Totalnya berapa ya?".
 2. Catie mendekati area konter. Prompt `E - Layani` hanya muncul saat ada customer yang menunggu.
 3. Tekan `E` untuk membuka panel pesanan customer tersebut.
 4. Panel menampilkan struk pesanan: baris barang dan harga, lalu baris `Total` atau `Kembalian` dengan tanda `?`.
