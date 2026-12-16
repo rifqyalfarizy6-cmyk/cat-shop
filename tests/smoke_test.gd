@@ -66,6 +66,12 @@ func _run() -> void:
 	_check(panel._rows.size() == 2, "receipt has two rows")
 	_check(panel._answer > 0, "order answer is positive")
 	_check(panel._reward > 0, "order reward is positive")
+	var labels_ok := true
+	for button in panel._answer_buttons:
+		var text: String = button.text
+		if not text.ends_with(" koin") or text.contains("  "):
+			labels_ok = false
+	_check(labels_ok, "answer labels show only coin values")
 
 	var expected_reward: int = panel._reward
 	var order_summary: String = shop._order["summary"]

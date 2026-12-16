@@ -68,7 +68,7 @@ func _build_question(order: Dictionary) -> void:
 	_build_options()
 	_show_receipt()
 	for i in _answer_buttons.size():
-		_answer_buttons[i].text = "%d  %d koin" % [i + 1, _options[i]]
+		_answer_buttons[i].text = "%d koin" % _options[i]
 
 
 func _apply_order(order: Dictionary) -> void:

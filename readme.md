@@ -39,14 +39,15 @@ Saat panel transaksi terbuka, Catie berhenti menerima input gerak sampai panel d
 
 Alur transaksi saat ini:
 
-1. Catie mendekati area konter di tengah toko. Prompt `E - Layani` muncul.
-2. Tekan `E` untuk membuka panel pesanan pelanggan.
-3. Panel menampilkan struk pesanan: baris barang dan harga, lalu baris `Total` atau `Kembalian` dengan tanda `?`.
-4. Tiga tombol jawaban, masing-masing diawali nomor tombol `1`, `2`, atau `3`. Tombol juga bisa diklik.
-5. Jawaban salah mengubah kotak umpan balik menjadi kuning dan menampilkan petunjuk. Percobaan tidak dibatasi.
-6. Jawaban salah kedua menampilkan langkah perhitungan lengkap.
-7. Jawaban benar mengungkap jawaban pada struk, mengubah kotak menjadi hijau, menambah koin, lalu menutup panel.
-8. Catie bisa bergerak lagi setelah panel tertutup.
+1. Customer masuk, berjalan ke konter, lalu menunggu dengan bubble pesanan di atas kepalanya.
+2. Catie mendekati area konter. Prompt `E - Layani` hanya muncul saat ada customer yang menunggu.
+3. Tekan `E` untuk membuka panel pesanan customer tersebut.
+4. Panel menampilkan struk pesanan: baris barang dan harga, lalu baris `Total` atau `Kembalian` dengan tanda `?`.
+5. Tiga tombol jawaban berisi nilai koin. Tombol bisa diklik, dan tombol `1` / `2` / `3` tetap berfungsi sebagai pintasan.
+6. Jawaban salah mengubah kotak umpan balik menjadi kuning dan menampilkan petunjuk. Percobaan tidak dibatasi.
+7. Jawaban salah kedua menampilkan langkah perhitungan lengkap.
+8. Jawaban benar mengungkap jawaban pada struk, mengubah kotak menjadi hijau, menambah koin, lalu menutup panel.
+9. Catie bisa bergerak lagi, customer pergi, dan customer berikutnya masuk.
 
 Jenis soal yang dipakai:
 
