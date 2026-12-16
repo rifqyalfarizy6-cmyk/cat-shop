@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/transaction_panel.gd" id="1_panel"]
 [ext_resource type="Theme" path="res://assets/ui/theme/ui_theme.tres" id="2_theme"]
-[ext_resource type="Texture2D" path="res://assets/characters/cat/frames/catie_down_0.png" id="3_avatar"]
+[ext_resource type="Texture2D" path="res://assets/characters/alfah/frames/alfah_down_0.png" id="3_avatar"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
 content_margin_left = 4.0
@@ -251,11 +251,32 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
 text = "3  15 koin"
 
-[node name="AnswerHint" type="Label" parent="Root/Center/Panel/Content"]
+[node name="BottomRow" type="HBoxContainer" parent="Root/Center/Panel/Content"]
 layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="AnswerHint" type="Label" parent="Root/Center/Panel/Content/BottomRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
 theme_override_colors/font_color = Color(0.486275, 0.415686, 0.360784, 1)
 text = "Tekan 1/2/3 atau klik"
 horizontal_alignment = 1
+
+[node name="HelpButton" type="Button" parent="Root/Center/Panel/Content/BottomRow"]
+custom_minimum_size = Vector2(64, 14)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.227451, 0.180392, 0.156863, 1)
+theme_override_colors/font_hover_color = Color(0.227451, 0.180392, 0.156863, 1)
+theme_override_colors/font_pressed_color = Color(0.227451, 0.180392, 0.156863, 1)
+theme_override_colors/font_disabled_color = Color(0.603922, 0.552941, 0.490196, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+text = "Bantuan -5"
 
 [node name="FeedbackBox" type="PanelContainer" parent="Root/Center/Panel/Content"]
 custom_minimum_size = Vector2(0, 32)

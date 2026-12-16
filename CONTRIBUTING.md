@@ -1,4 +1,4 @@
-# Cara ikut mengembangkan Cat Shop
+# Cara ikut mengembangkan Alfamart Simulator
 
 Panduan ini untuk teman yang membantu lewat github.com, tanpa perlu memasang Godot di komputer sendiri. Kalau kamu punya Godot 4.8, bagian testing di bawah bisa kamu pakai juga.
 
@@ -46,7 +46,7 @@ Kalau mau mengubah salah satu file di atas, buat Issue atau bilang dulu. Nanti k
 - Nama file huruf kecil dengan garis bawah, misalnya `item_ikan.png`.
 - Ikon UI kecil memakai ukuran 8x8, seperti `assets/ui/coin.png`.
 - Jangan menimpa aset lama tanpa bilang. Beberapa masih dipakai di scene.
-- Jangan mengubah ukuran frame Catie. Semua frame 16x16 dan dipakai oleh `catie_frames.tres`.
+- Jangan mengubah ukuran frame Alfah. Semua frame 16x16 dan dipakai oleh `alfah_frames.tres`.
 
 ## Testing
 

@@ -4,6 +4,10 @@ signal play_again
 
 @onready var _coins_value: Label = $Root/Center/Panel/Content/Stats/StatsBox/CoinsRow/CoinsValue
 @onready var _customers_value: Label = $Root/Center/Panel/Content/Stats/StatsBox/CustomersRow/CustomersValue
+@onready var _stars_value: Label = $Root/Center/Panel/Content/Stats/StatsBox/StarsRow/StarsValue
+@onready var _perfect_value: Label = $Root/Center/Panel/Content/Stats/StatsBox/PerfectRow/PerfectValue
+@onready var _combo_value: Label = $Root/Center/Panel/Content/Stats/StatsBox/ComboRow/ComboValue
+@onready var _record_value: Label = $Root/Center/Panel/Content/Stats/StatsBox/RecordRow/RecordValue
 @onready var _button: Button = $Root/Center/Panel/Content/AgainButton
 
 var _open: bool = false
@@ -14,11 +18,19 @@ func _ready() -> void:
 	close()
 
 
-func open(coins: int, customers: int) -> void:
+func open(coins: int, customers: int, stars: int = 0, perfect: int = 0, best_combo: int = 0, record: Dictionary = {}) -> void:
 	_open = true
 	visible = true
 	_coins_value.text = str(coins)
 	_customers_value.text = str(customers)
+	_stars_value.text = "%d/%d" % [stars, customers * 3]
+	_perfect_value.text = "%d/%d" % [perfect, customers]
+	_combo_value.text = "x%d" % best_combo
+	var best_customers := int(record.get("best_customers", customers))
+	if bool(record.get("new_customers", false)):
+		_record_value.text = "%d pelanggan (BARU!)" % best_customers
+	else:
+		_record_value.text = "%d pelanggan" % best_customers
 
 
 func close() -> void:

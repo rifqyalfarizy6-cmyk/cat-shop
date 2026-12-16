@@ -1,9 +1,9 @@
 extends Node2D
-# Customer (anjing, kapibara, atau pinguin): walks in, waits with an order bubble, then leaves.
-# The order dictionary is created by OrderFactory and passed in by the shop.
 
 signal arrived
 signal left
+signal browsing_finished(customer: Node2D)
+signal browsing_started
 
 const WALK_SPEED := 64.0
 const LEAVE_TARGET := Vector2(256, 336)
@@ -13,58 +13,159 @@ const AVOID_STRENGTH := 1.6
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _bubble: Control = $Bubble
 @onready var _bubble_label: Label = $Bubble/BubbleLabel
+@onready var _love_emoji: Sprite2D = $LoveEmoji
 
+var order_data: Dictionary = {}
 var _target := Vector2.ZERO
 var _state: String = "idle"
 var _facing: String = "left"
 var _blocker: Node2D = null
 var _goal_offset := Vector2.ZERO
 var _goal_chosen := false
+var _route: Array[Vector2] = []
+var _route_index: int = 0
+var _browse_duration: float = 0.0
+var _browse_elapsed: float = 0.0
 
 
 func setup(order: Dictionary, frames: SpriteFrames, target: Vector2, blocker: Node2D = null) -> void:
-	_bubble_label.text = String(order.get("speech", "Pesanan"))
-	if frames != null:
-		_sprite.sprite_frames = frames
-	_sprite.modulate = Color.WHITE
+	_configure(order, frames, blocker)
 	_target = target
-	_blocker = blocker
-	_goal_offset = Vector2.ZERO
-	_goal_chosen = false
-	_bubble.visible = false
+	_route.clear()
+	_route_index = 0
 	_state = "enter"
 	_play_walk()
 
 
+func start_browsing(
+	order: Dictionary,
+	frames: SpriteFrames,
+	route: Array[Vector2],
+	blocker: Node2D = null,
+	duration: float = 3.0
+) -> void:
+	_configure(order, frames, blocker)
+	_route = route.duplicate()
+	_route_index = 0
+	_target = _route.back() if not _route.is_empty() else position
+	_browse_duration = duration
+	_browse_elapsed = 0.0
+	_state = "browse_move"
+	_play_walk()
+
+
+func set_queue_position(target: Vector2, route: Array[Vector2] = []) -> void:
+	_love_emoji.visible = false
+	_bubble.visible = false
+	_target = target
+	_route = route.duplicate()
+	if _route.is_empty() or _route.back() != target:
+		_route.append(target)
+	_route_index = 0
+	_state = "queue_move"
+	_play_walk()
+
+
+func promote_to_checkout(target: Vector2) -> void:
+	_love_emoji.visible = false
+	_bubble.visible = false
+	_target = target
+	_route = [target]
+	_route_index = 0
+	_goal_offset = Vector2.ZERO
+	_goal_chosen = false
+	_state = "checkout_move"
+	_play_walk()
+
+
 func leave() -> void:
-	if _state == "leave":
+	if _state == "leave" or _state == "done":
 		return
 	_bubble.visible = false
+	_love_emoji.visible = false
 	_target = LEAVE_TARGET
+	_route.clear()
+	_route_index = 0
 	_state = "leave"
 	_play_walk()
 
 
+func _configure(order: Dictionary, frames: SpriteFrames, blocker: Node2D) -> void:
+	order_data = order
+	_bubble_label.text = String(order.get("speech", "Pesanan"))
+	if frames != null:
+		_sprite.sprite_frames = frames
+	_sprite.modulate = Color.WHITE
+	_blocker = blocker
+	_goal_offset = Vector2.ZERO
+	_goal_chosen = false
+	_bubble.visible = false
+	_love_emoji.visible = false
+
+
 func _process(delta: float) -> void:
-	if _state != "enter" and _state != "leave":
+	if _state == "browse":
+		_browse_elapsed += delta
+		var pulse := 0.88 + 0.12 * sin(_browse_elapsed * 6.0)
+		_love_emoji.scale = Vector2.ONE * pulse
+		if _browse_elapsed >= _browse_duration:
+			_love_emoji.visible = false
+			_state = "queued_idle"
+			_show_idle()
+			browsing_finished.emit(self)
 		return
 
-	var goal := _effective_goal()
+	if _state not in ["enter", "browse_move", "queue_move", "checkout_move", "leave"]:
+		return
+
+	var goal := _current_goal()
 	var to_goal := goal - position
 	var step := WALK_SPEED * delta
 	if to_goal.length() <= step:
 		position = goal
-		if _state == "enter":
-			_arrive()
-		else:
-			_finish_leave()
+		if _route_index < _route.size() - 1:
+			_route_index += 1
+			return
+		_route.clear()
+		_route_index = 0
+		_match_goal_reached()
 		return
 
 	var direction := to_goal.normalized()
-	direction = _avoid_blocker(direction, to_goal.length())
+	if _state == "enter":
+		direction = _avoid_blocker(direction, to_goal.length())
 	position += direction * step
 	_update_facing(direction)
 	_play_walk()
+
+
+func _current_goal() -> Vector2:
+	if not _route.is_empty():
+		return _route[_route_index]
+	return _effective_goal()
+
+
+func _match_goal_reached() -> void:
+	match _state:
+		"enter", "checkout_move":
+			_arrive()
+		"browse_move":
+			_begin_browsing()
+		"queue_move":
+			_state = "queued_idle"
+			_show_idle()
+		"leave":
+			_finish_leave()
+
+
+func _begin_browsing() -> void:
+	_state = "browse"
+	_facing = "right" if position.x < 256.0 else "left"
+	_show_idle()
+	_love_emoji.scale = Vector2.ONE
+	_love_emoji.visible = true
+	_browse_elapsed = 0.0
+	browsing_started.emit()
 
 
 func _effective_goal() -> Vector2:
@@ -74,8 +175,6 @@ func _effective_goal() -> Vector2:
 		return _target + _goal_offset
 	if _blocker != null and is_instance_valid(_blocker):
 		var blocker_pos := _blocker.global_position
-		# If Catie is standing on the waiting spot, wait beside her instead
-		# of walking into the same point.
 		if position.distance_to(_target) < 56.0 and blocker_pos.distance_to(_target) < 16.0:
 			_goal_offset = Vector2(-16.0 if blocker_pos.x >= _target.x else 16.0, 0.0)
 			_goal_chosen = true

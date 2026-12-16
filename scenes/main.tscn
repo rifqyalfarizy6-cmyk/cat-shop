@@ -19,3 +19,20 @@ script = ExtResource("6_main")
 [node name="TitleScreen" parent="." instance=ExtResource("4_title")]
 
 [node name="SummaryScreen" parent="." instance=ExtResource("5_summary")]
+
+[node name="AudioManager" type="Node" parent="."]
+
+[node name="Music" type="AudioStreamPlayer" parent="AudioManager"]
+volume_db = -8.0
+
+[node name="Sfx0" type="AudioStreamPlayer" parent="AudioManager"]
+volume_db = -5.0
+
+[node name="Sfx1" type="AudioStreamPlayer" parent="AudioManager"]
+volume_db = -5.0
+
+[node name="Sfx2" type="AudioStreamPlayer" parent="AudioManager"]
+volume_db = -5.0
+
+[node name="Sfx3" type="AudioStreamPlayer" parent="AudioManager"]
+volume_db = -5.0

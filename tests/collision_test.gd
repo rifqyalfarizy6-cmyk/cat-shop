@@ -2,7 +2,7 @@ extends Node
 
 # Permanent regression test for the reference layout geometry.
 # Checkout spans x208..304, y55..106. Main collider covers y76..106 so
-# Catie stops at y68 in the middle lane and the front sprite (from y71,
+# Alfah stops at y68 in the middle lane and the front sprite (from y71,
 # including the whole monitor/tray) occludes her legs there. Monitor and
 # tray have their own colliders so she stops behind them without
 # overlapping their sprites. Gondolas are 44x43, fridges 30x37,
@@ -56,7 +56,7 @@ func _ready() -> void:
 
 	var cat: CharacterBody2D = shop.get_node("Cat")
 
-	# If Catie stands exactly on the customer's waiting spot, the customer
+	# If Alfah stands exactly on the customer's waiting spot, the customer
 	# must stop beside her rather than overlap her.
 	cat.global_position = Vector2(256, 118)
 	cat.velocity = Vector2.ZERO

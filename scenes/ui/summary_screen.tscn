@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/summary_screen.gd" id="1_summary"]
 [ext_resource type="Theme" path="res://assets/ui/theme/ui_theme.tres" id="2_theme"]
-[ext_resource type="Texture2D" path="res://assets/characters/cat/frames/catie_down_0.png" id="3_avatar"]
+[ext_resource type="Texture2D" path="res://assets/characters/alfah/frames/alfah_down_0.png" id="3_avatar"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
 content_margin_left = 4.0
@@ -177,6 +177,70 @@ text = "Koin didapat"
 layout_mode = 2
 theme_type_variation = &"Accent"
 text = "0"
+horizontal_alignment = 2
+
+[node name="StarsRow" type="HBoxContainer" parent="Root/Center/Panel/Content/Stats/StatsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StarsName" type="Label" parent="Root/Center/Panel/Content/Stats/StatsBox/StarsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Muted"
+text = "Bintang"
+
+[node name="StarsValue" type="Label" parent="Root/Center/Panel/Content/Stats/StatsBox/StarsRow"]
+layout_mode = 2
+theme_type_variation = &"Accent"
+text = "0/15"
+horizontal_alignment = 2
+
+[node name="PerfectRow" type="HBoxContainer" parent="Root/Center/Panel/Content/Stats/StatsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PerfectName" type="Label" parent="Root/Center/Panel/Content/Stats/StatsBox/PerfectRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Muted"
+text = "Benar sekali coba"
+
+[node name="PerfectValue" type="Label" parent="Root/Center/Panel/Content/Stats/StatsBox/PerfectRow"]
+layout_mode = 2
+theme_type_variation = &"Strong"
+text = "0/0"
+horizontal_alignment = 2
+
+[node name="ComboRow" type="HBoxContainer" parent="Root/Center/Panel/Content/Stats/StatsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ComboName" type="Label" parent="Root/Center/Panel/Content/Stats/StatsBox/ComboRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Muted"
+text = "Kombo terbaik"
+
+[node name="ComboValue" type="Label" parent="Root/Center/Panel/Content/Stats/StatsBox/ComboRow"]
+layout_mode = 2
+theme_type_variation = &"Strong"
+text = "x0"
+horizontal_alignment = 2
+
+[node name="RecordRow" type="HBoxContainer" parent="Root/Center/Panel/Content/Stats/StatsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RecordName" type="Label" parent="Root/Center/Panel/Content/Stats/StatsBox/RecordRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Muted"
+text = "Rekor"
+
+[node name="RecordValue" type="Label" parent="Root/Center/Panel/Content/Stats/StatsBox/RecordRow"]
+layout_mode = 2
+theme_type_variation = &"Accent"
+text = "0 pelanggan"
 horizontal_alignment = 2
 
 [node name="Divider" type="ColorRect" parent="Root/Center/Panel/Content"]

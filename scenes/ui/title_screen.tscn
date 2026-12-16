@@ -2,59 +2,108 @@
 
 [ext_resource type="Script" path="res://scripts/title_screen.gd" id="1_title"]
 [ext_resource type="Theme" path="res://assets/ui/theme/ui_theme.tres" id="2_theme"]
-[ext_resource type="Texture2D" path="res://assets/characters/cat/frames/catie_down_0.png" id="3_avatar"]
+[ext_resource type="VideoStream" path="res://assets/ui/menu_background.ogv" id="4_video"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
 content_margin_left = 6.0
 content_margin_top = 6.0
 content_margin_right = 6.0
 content_margin_bottom = 6.0
-bg_color = Color(0.0784314, 0.101961, 0.164706, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.247059, 0.290196, 0.407843, 1)
-shadow_color = Color(0, 0, 0, 0.552941)
-shadow_size = 4
-shadow_offset = Vector2(2, 2)
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 0
+shadow_size = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
 content_margin_left = 6.0
 content_margin_top = 3.0
 content_margin_right = 6.0
 content_margin_bottom = 3.0
-bg_color = Color(0.164706, 0.203922, 0.313726, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.301961, 0.356863, 0.501961, 1)
-shadow_color = Color(0, 0, 0, 0.4)
-shadow_size = 1
-shadow_offset = Vector2(0, 1)
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 0
+shadow_size = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
 content_margin_left = 6.0
 content_margin_top = 3.0
 content_margin_right = 6.0
 content_margin_bottom = 3.0
-bg_color = Color(0.133333, 0.188235, 0.345098, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
 border_width_bottom = 1
-border_color = Color(0.94902, 0.811765, 0.478431, 1)
-shadow_color = Color(0, 0, 0, 0.4)
-shadow_size = 1
-shadow_offset = Vector2(0, 1)
+border_color = Color(0.94902, 0.94902, 0.94902, 1)
+shadow_size = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
 content_margin_left = 6.0
 content_margin_top = 4.0
 content_margin_right = 6.0
 content_margin_bottom = 2.0
-bg_color = Color(0.0588235, 0.0823529, 0.14902, 1)
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 1
+border_color = Color(0.94902, 0.94902, 0.94902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_guide"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.0588235, 0.0745098, 0.105882, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.776471, 0.803922, 0.85098, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exit_normal"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exit_panel"]
+content_margin_left = 8.0
+content_margin_top = 7.0
+content_margin_right = 8.0
+content_margin_bottom = 7.0
+bg_color = Color(0.0313726, 0.0509804, 0.0784314, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.94902, 0.713726, 0.290196, 1)
+shadow_color = Color(0, 0, 0, 0.65)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exit_hover"]
+bg_color = Color(0.8, 0.86, 1, 0.08)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.94902, 0.811765, 0.478431, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exit_pressed"]
+bg_color = Color(0.8, 0.86, 1, 0.16)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.94902, 0.811765, 0.478431, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exit_focus"]
+bg_color = Color(0, 0, 0, 0.04)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -73,22 +122,42 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("2_theme")
 
+[node name="BackgroundVideo" type="VideoStreamPlayer" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stream = ExtResource("4_video")
+volume_db = -10.0
+autoplay = false
+expand = true
+loop = true
+
 [node name="Dim" type="ColorRect" parent="Root"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.0196078, 0.027451, 0.0470588, 0.94)
+color = Color(0.0196078, 0.027451, 0.0470588, 0.25)
+
+[node name="MenuShade" type="ColorRect" parent="Root"]
+anchor_right = 0.42
+anchor_bottom = 1.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.00784314, 0.00784314, 0.00784314, 0.68)
 
 [node name="Center" type="CenterContainer" parent="Root"]
-anchor_right = 1.0
+anchor_right = 0.42
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Root/Center"]
-custom_minimum_size = Vector2(216, 0)
+custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
 
@@ -96,27 +165,12 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
 layout_mode = 2
 theme_override_constants/separation = 5
 
-[node name="Avatar" type="TextureRect" parent="Root/Center/Panel/Content"]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-size_flags_horizontal = 4
-texture_filter = 1
-texture = ExtResource("3_avatar")
-expand_mode = 1
-stretch_mode = 5
-
 [node name="TitleLabel" type="Label" parent="Root/Center/Panel/Content"]
 layout_mode = 2
 theme_type_variation = &"Title"
 theme_override_font_sizes/font_size = 16
-text = "CAT SHOP"
-horizontal_alignment = 1
-
-[node name="Subtitle" type="Label" parent="Root/Center/Panel/Content"]
-layout_mode = 2
-theme_type_variation = &"Muted"
-text = "Toko Numerasi Catie"
-horizontal_alignment = 1
+text = "ALFAMART\nSIMULATOR"
+horizontal_alignment = 0
 
 [node name="Divider" type="ColorRect" parent="Root/Center/Panel/Content"]
 custom_minimum_size = Vector2(0, 1)
@@ -124,17 +178,176 @@ layout_mode = 2
 mouse_filter = 2
 color = Color(0.184314, 0.227451, 0.345098, 1)
 
+[node name="Info" type="Label" parent="Root/Center/Panel/Content"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Layani pelanggan.\nJaga 3 hati!"
+horizontal_alignment = 0
+
+[node name="Record" type="Label" parent="Root/Center/Panel/Content"]
+layout_mode = 2
+theme_type_variation = &"Accent"
+text = "Rekor: 0 pelanggan"
+horizontal_alignment = 0
+
 [node name="StartButton" type="Button" parent="Root/Center/Panel/Content"]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
-focus_mode = 0
+focus_mode = 1
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
 text = "MULAI"
+alignment = 0
+
+[node name="GuideButton" type="Button" parent="Root/Center/Panel/Content"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+focus_mode = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "PANDUAN"
+alignment = 0
+
+[node name="QuitButton" type="Button" parent="Root/Center/Panel/Content"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+focus_mode = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "KELUAR"
+alignment = 0
 
 [node name="Hint" type="Label" parent="Root/Center/Panel/Content"]
 layout_mode = 2
 theme_type_variation = &"Muted"
-text = "Tekan E atau klik tombol"
+text = "E / Enter: pilih"
+horizontal_alignment = 0
+
+[node name="GuideDim" type="ColorRect" parent="Root"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0196078, 0.027451, 0.0470588, 0.78)
+
+[node name="GuideCenter" type="CenterContainer" parent="Root"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GuidePanel" type="PanelContainer" parent="Root/GuideCenter"]
+custom_minimum_size = Vector2(224, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_guide")
+
+[node name="GuideContent" type="VBoxContainer" parent="Root/GuideCenter/GuidePanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="GuideTitle" type="Label" parent="Root/GuideCenter/GuidePanel/GuideContent"]
+layout_mode = 2
+theme_type_variation = &"Title"
+text = "PANDUAN"
 horizontal_alignment = 1
+
+[node name="GuideText" type="Label" parent="Root/GuideCenter/GuidePanel/GuideContent"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "WASD  Bergerak\n\nJalan ke belakang kasir lewat lorong kiri. Dekati pelanggan lalu tekan E untuk melayani.\n\nPilih jawaban dengan tombol 1, 2, 3 atau klik. Jawaban salah mengurangi satu hati."
+autowrap_mode = 3
+
+[node name="GuideBackButton" type="Button" parent="Root/GuideCenter/GuidePanel/GuideContent"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+focus_mode = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "KEMBALI"
+
+[node name="ExitConfirm" type="Control" parent="Root"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="ExitDim" type="ColorRect" parent="Root/ExitConfirm"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0117647, 0.0196078, 0.0352941, 0.82)
+
+[node name="ExitCenter" type="CenterContainer" parent="Root/ExitConfirm"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ExitPanel" type="PanelContainer" parent="Root/ExitConfirm/ExitCenter"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_exit_panel")
+
+[node name="ExitContent" type="VBoxContainer" parent="Root/ExitConfirm/ExitCenter/ExitPanel"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="ExitTitle" type="Label" parent="Root/ExitConfirm/ExitCenter/ExitPanel/ExitContent"]
+layout_mode = 2
+theme_type_variation = &"Title"
+theme_override_font_sizes/font_size = 12
+text = "KELUAR DARI GAME?"
+horizontal_alignment = 1
+
+[node name="ExitMessage" type="Label" parent="Root/ExitConfirm/ExitCenter/ExitPanel/ExitContent"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+theme_override_font_sizes/font_size = 9
+text = "Yakin ingin keluar dari\nAlfamart Simulator?"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ExitActions" type="HBoxContainer" parent="Root/ExitConfirm/ExitCenter/ExitPanel/ExitContent"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="YesButton" type="Button" parent="Root/ExitConfirm/ExitCenter/ExitPanel/ExitContent/ExitActions"]
+custom_minimum_size = Vector2(108, 24)
+layout_mode = 2
+focus_mode = 1
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_exit_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_exit_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_exit_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_exit_focus")
+text = "YA, KELUAR"
+
+[node name="NoButton" type="Button" parent="Root/ExitConfirm/ExitCenter/ExitPanel/ExitContent/ExitActions"]
+custom_minimum_size = Vector2(78, 24)
+layout_mode = 2
+focus_mode = 1
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_exit_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_exit_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_exit_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_exit_focus")
+text = "BATAL"

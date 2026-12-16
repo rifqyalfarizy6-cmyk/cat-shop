@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/customer.gd" id="1_customer"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/customers/anjing/anjing_frames.tres" id="2_frames"]
 [ext_resource type="Theme" path="res://assets/ui/theme/ui_theme.tres" id="3_theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/heart.png" id="4_heart"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bubble"]
 content_margin_left = 4.0
@@ -25,6 +26,12 @@ script = ExtResource("1_customer")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = ExtResource("2_frames")
 animation = &"walk_left"
+
+[node name="LoveEmoji" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -17)
+z_index = 2
+texture = ExtResource("4_heart")
 
 [node name="Bubble" type="PanelContainer" parent="."]
 offset_left = -104.0

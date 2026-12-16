@@ -1,6 +1,9 @@
 extends CanvasLayer
 
-signal transaction_completed(amount: int)
+signal transaction_completed(amount: int, attempts: int)
+signal answer_wrong(attempts: int)
+signal transaction_failed
+signal help_requested
 
 const OrderFactory = preload("res://scripts/order_factory.gd")
 
@@ -21,6 +24,7 @@ const BORDER_OK := Color(0.419608, 0.72549, 0.309804, 1)
 @onready var _total_value: Label = $Root/Center/Panel/Content/Receipt/ReceiptBox/TotalRow/TotalValue
 @onready var _feedback_box: PanelContainer = $Root/Center/Panel/Content/FeedbackBox
 @onready var _feedback_label: Label = $Root/Center/Panel/Content/FeedbackBox/FeedbackLabel
+@onready var _help_button: Button = $Root/Center/Panel/Content/BottomRow/HelpButton
 @onready var _answer_buttons: Array[Button] = [
 	$Root/Center/Panel/Content/AnswerRow/Answer1,
 	$Root/Center/Panel/Content/AnswerRow/Answer2,
@@ -40,24 +44,36 @@ var _rows: Array = []
 var _hint: String = ""
 var _steps: String = ""
 var _distractors: Array = []
+var _bonus: int = 0
+var _help_cost: int = 5
+var _help_used: bool = false
 
 
 func _ready() -> void:
 	_rng.randomize()
 	for i in _answer_buttons.size():
 		_answer_buttons[i].pressed.connect(_on_answer_pressed.bind(i))
+	_help_button.pressed.connect(_request_help)
 
 
 func is_open() -> bool:
 	return _open
 
 
-func open(order: Dictionary = {}) -> void:
+func is_solved() -> bool:
+	return _solved
+
+
+func is_help_used() -> bool:
+	return _help_used
+
+
+func open(order: Dictionary = {}, bonus: int = 0, help_cost: int = 5) -> void:
 	_open = true
-	_solved = false
 	_attempts = 0
+	_help_cost = help_cost
 	visible = true
-	_build_question(order)
+	_build_question(order, bonus)
 
 
 func close() -> void:
@@ -65,9 +81,13 @@ func close() -> void:
 	visible = false
 
 
-func _build_question(order: Dictionary) -> void:
+func _build_question(order: Dictionary, bonus: int = 0) -> void:
 	_attempts = 0
 	_solved = false
+	_help_used = false
+	_bonus = maxi(bonus, 0)
+	_help_button.disabled = false
+	_help_button.text = "Bantuan -%d" % _help_cost
 	for button in _answer_buttons:
 		button.disabled = false
 	_set_feedback("Pilih jawaban yang benar.", COLOR_MUTED, BG_NEUTRAL, BORDER_NEUTRAL)
@@ -77,6 +97,43 @@ func _build_question(order: Dictionary) -> void:
 	_show_receipt()
 	for i in _answer_buttons.size():
 		_answer_buttons[i].text = "%d koin" % _options[i]
+
+
+func set_bonus(value: int) -> void:
+	if not _open or _solved:
+		return
+	_bonus = maxi(value, 0)
+
+
+func apply_help() -> bool:
+	# Called by the shop after the coin cost is checked. Removes one wrong
+	# answer and locks the help button for the rest of the transaction.
+	if not _open or _solved or _help_used:
+		return false
+	var candidates: Array[int] = []
+	for i in _answer_buttons.size():
+		if i != _correct_index and not _answer_buttons[i].disabled:
+			candidates.append(i)
+	if candidates.is_empty():
+		return false
+	var pick: int = candidates[_rng.randi_range(0, candidates.size() - 1)]
+	_answer_buttons[pick].disabled = true
+	_help_used = true
+	_help_button.disabled = true
+	_set_feedback("Satu jawaban salah disingkirkan.", COLOR_MUTED, BG_NEUTRAL, BORDER_NEUTRAL)
+	return true
+
+
+func show_notice(text: String) -> void:
+	if not _open or _solved:
+		return
+	_set_feedback(text, COLOR_WRONG, BG_WRONG, BORDER_WRONG)
+
+
+func _request_help() -> void:
+	if not _open or _solved or _help_used:
+		return
+	help_requested.emit()
 
 
 func _apply_order(order: Dictionary) -> void:
@@ -126,12 +183,12 @@ func _build_options() -> void:
 		if candidate != _answer and candidate > 0 and not wrong.has(candidate):
 			wrong.append(candidate)
 
-	var offset := 1
-	while wrong.size() < 2 and offset <= 30:
-		var candidate := _answer + offset
+	var candidate_offset := 1
+	while wrong.size() < 2 and candidate_offset <= 30:
+		var candidate := _answer + candidate_offset
 		if candidate != _answer and not wrong.has(candidate):
 			wrong.append(candidate)
-		offset += 1
+		candidate_offset += 1
 
 	_options = [_answer, wrong[0], wrong[1]]
 	_options.shuffle()
@@ -141,12 +198,15 @@ func _build_options() -> void:
 func _on_answer_pressed(index: int) -> void:
 	if not _open or _solved:
 		return
+	if index < 0 or index >= _answer_buttons.size() or _answer_buttons[index].disabled:
+		return
 
 	_attempts += 1
 	if index == _correct_index:
 		_resolve()
 	else:
 		_show_wrong_feedback()
+		answer_wrong.emit(_attempts)
 
 
 func _show_wrong_feedback() -> void:
@@ -170,18 +230,51 @@ func _resolve() -> void:
 	_solved = true
 	for button in _answer_buttons:
 		button.disabled = true
+	_help_button.disabled = true
 	_total_value.text = "%d koin" % _answer
-	_set_feedback(
-		"Benar! +%d koin" % _reward,
-		COLOR_OK,
-		BG_OK,
-		BORDER_OK
-	)
+	var total_reward := _reward + _bonus
+	if _bonus > 0:
+		_set_feedback(
+			"Benar! +%d koin (kombo +%d)" % [total_reward, _bonus],
+			COLOR_OK,
+			BG_OK,
+			BORDER_OK
+		)
+	else:
+		_set_feedback(
+			"Benar! +%d koin" % total_reward,
+			COLOR_OK,
+			BG_OK,
+			BORDER_OK
+		)
 	await get_tree().create_timer(0.9).timeout
 	if not is_inside_tree():
 		return
 	close()
-	transaction_completed.emit(_reward)
+	transaction_completed.emit(total_reward, _attempts)
+
+
+func fail() -> void:
+	# Called by the shop when the last heart is lost. Shows the worked steps
+	# for a moment so the player still sees the explanation.
+	if not _open or _solved:
+		return
+	_solved = true
+	for button in _answer_buttons:
+		button.disabled = true
+	_help_button.disabled = true
+	_total_value.text = "Habis"
+	_set_feedback(
+		"Kesempatan habis. %s" % _steps,
+		COLOR_WRONG,
+		BG_WRONG,
+		BORDER_WRONG
+	)
+	await get_tree().create_timer(1.4).timeout
+	if not is_inside_tree():
+		return
+	close()
+	transaction_failed.emit()
 
 
 func _set_feedback(text: String, text_color: Color, bg_color: Color, border_color: Color) -> void:
@@ -209,3 +302,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_3:
 				get_viewport().set_input_as_handled()
 				_on_answer_pressed(2)
+			KEY_H:
+				get_viewport().set_input_as_handled()
+				_request_help()

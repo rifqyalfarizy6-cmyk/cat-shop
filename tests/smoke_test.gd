@@ -1,6 +1,7 @@
 extends Node
 
 const OrderFactory = preload("res://scripts/order_factory.gd")
+const Records = preload("res://scripts/records.gd")
 
 var _fails: Array[String] = []
 
@@ -11,7 +12,7 @@ func _ready() -> void:
 		print("SMOKE_OK")
 	else:
 		for failure in _fails:
-			print("SMOKE_FAIL: %s" % failure)
+			push_error("SMOKE_FAIL: %s" % failure)
 	get_tree().quit(0 if _fails.is_empty() else 1)
 
 
@@ -21,12 +22,11 @@ func _check(condition: bool, label: String) -> void:
 
 
 func _wait_frames(count: int) -> void:
-	for i in count:
+	for _i in count:
 		await get_tree().process_frame
 
 
-func _wait_until(predicate: Callable, timeout_ms: int) -> bool:
-	# Real-time timeout: headless frame rates vary, walking speed does not.
+func _wait_until(predicate: Callable, timeout_ms: int = 10000) -> bool:
 	var deadline := Time.get_ticks_msec() + timeout_ms
 	while Time.get_ticks_msec() < deadline:
 		if predicate.call():
@@ -35,33 +35,36 @@ func _wait_until(predicate: Callable, timeout_ms: int) -> bool:
 	return false
 
 
-func _press_interact() -> void:
-	var press := InputEventAction.new()
-	press.action = "interact"
-	press.pressed = true
-	Input.parse_input_event(press)
-
-
-func _hold_until(predicate: Callable, action: StringName, timeout_ms: int) -> bool:
-	Input.action_press(action)
-	var deadline := Time.get_ticks_msec() + timeout_ms
-	var done := false
-	while Time.get_ticks_msec() < deadline:
-		if predicate.call():
-			done = true
-			break
-		await get_tree().process_frame
-	Input.action_release(action)
-	await get_tree().physics_frame
-	await get_tree().physics_frame
-	return done
-
-
 func _run() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 12345
+	var expected_types := ["add", "multiply", "change", "add3", "change", "mul_add", "missing"]
+	var orders_valid := true
+	for level in 700:
+		var order: Dictionary = OrderFactory.create(rng, level)
+		var answer := int(order.get("answer", 0))
+		var wrong_values: Array[int] = []
+		for value in order.get("distractors", []):
+			var candidate := int(value)
+			if candidate > 0 and candidate != answer and not wrong_values.has(candidate):
+				wrong_values.append(candidate)
+		if answer <= 0 or int(order.get("reward", 0)) <= 0 or order.get("type") != expected_types[level % expected_types.size()] or Array(order.get("rows", [])).size() < 2 or String(order.get("speech", "")).is_empty() or wrong_values.size() < 2:
+			orders_valid = false
+		if order.get("type") == "mul_add":
+			var rows: Array = order.get("rows", [])
+			var factors: PackedStringArray = String(rows[0].get("value", "")).trim_suffix(" koin").split(" × ")
+			var second_price := int(String(rows[1].get("value", "0 koin")).trim_suffix(" koin"))
+			if factors.size() != 2 or int(factors[0]) * int(factors[1]) + second_price != answer:
+				orders_valid = false
+	_check(orders_valid, "700 orders across all skill slots and tiers are playable")
+	_check(OrderFactory.create(rng, -1).get("answer", 0) > 0, "negative order index is clamped safely")
+
 	var main: Node = load("res://scenes/main.tscn").instantiate()
+	var record_path := "user://smoke_records.cfg"
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(record_path))
+	Records.path_override = record_path
 	add_child(main)
 	await _wait_frames(3)
-
 	var shop: Node = main.get_node("Shop")
 	var panel = main.get_node("TransactionPanel")
 	var hud = main.get_node("HUD")
@@ -69,152 +72,82 @@ func _run() -> void:
 	var summary = main.get_node("SummaryScreen")
 	var cat = shop.get_node("Cat")
 	var customers: Node = shop.get_node("Customers")
-
-	# Every generated order must be playable: positive answer/reward, two
-	# receipt rows, a bubble sentence, and enough distinct wrong options.
-	var factory_rng := RandomNumberGenerator.new()
-	factory_rng.seed = 12345
-	var seen_types := {}
-	var orders_ok := true
-	for i in 300:
-		var generated: Dictionary = OrderFactory.create(factory_rng)
-		seen_types[String(generated.get("type", ""))] = true
-		var answer: int = int(generated.get("answer", 0))
-		var distractors: Array = Array(generated.get("distractors", []))
-		var wrong_set := {}
-		for candidate in distractors:
-			var value := int(candidate)
-			if value > 0 and value != answer:
-				wrong_set[value] = true
-		var distinct_wrong: int = wrong_set.size()
-		if answer <= 0 or int(generated.get("reward", 0)) <= 0 or Array(generated.get("rows", [])).size() != 2 or String(generated.get("speech", "")).is_empty() or distinct_wrong < 2:
-			orders_ok = false
-	_check(orders_ok, "300 generated orders are valid")
-	_check(seen_types.size() == 3, "all three question types are generated")
-
-	# Title screen gates the session.
-	_check(title.visible, "title screen visible at start")
-	_check(shop._customer == null, "no customer before start")
-	_check(not hud._progress_panel.visible, "progress hidden before start")
-	_check(not hud.visible, "hud hidden before start")
-	_check(cat._frozen, "cat frozen before start")
-
-	_press_interact()
-	await _wait_frames(5)
-
-	_check(not title.visible, "title hidden after start")
-	_check(hud.visible, "hud visible after start")
-	_check(shop._session_active, "session active after start")
-	_check(shop._customer != null, "first customer spawned")
-	_check(hud._progress_panel.visible, "progress visible in session")
-	_check(hud._progress_label.text == "Pelanggan 1/5", "progress shows 1/5")
-	_check(not cat._frozen, "cat unfrozen after start")
-	_check(shop._order.has("speech"), "order created")
-
-	# Catie starts in the customer's straight-line aisle. The customer must
-	# steer around her and still arrive at the counter.
-	var min_customer_cat_distance := 9999.0
-	var arrival_deadline := Time.get_ticks_msec() + 20000
-	while Time.get_ticks_msec() < arrival_deadline and not shop._waiting:
-		if shop._customer != null:
-			var distance: float = shop._customer.global_position.distance_to(cat.global_position)
-			min_customer_cat_distance = minf(min_customer_cat_distance, distance)
-		await get_tree().process_frame
-	_check(shop._waiting, "first customer arrived")
-	_check(min_customer_cat_distance > 10.0, "customer does not walk through the cat")
-	_check(customers.get_child_count() == 1, "one customer on screen")
-	_check(shop._customer._bubble.visible, "order bubble visible")
-	_check(not shop._player_near, "player starts away from the counter")
-
-	# The cat must walk around the checkout and behind it before serving:
-	# left into the open lane, up beside the counter, then right behind it.
-	var walked_left := await _hold_until(func() -> bool: return cat.global_position.x <= 196.0, "move_left", 5000)
-	var walked_up := await _hold_until(func() -> bool: return cat.global_position.y <= 45.0, "move_up", 8000)
-	var walked_behind := await _hold_until(func() -> bool: return shop._player_near, "move_right", 5000)
-	_check(walked_left and walked_up and walked_behind, "cat walks behind the counter")
-	_check(shop._player_near, "player near counter after walking behind it")
-	_check(hud._prompt_panel.visible, "prompt shown while waiting")
-
-	_press_interact()
-	await _wait_frames(5)
-
-	_check(panel.is_open(), "panel opened on E")
-	_check(cat._frozen, "cat frozen while panel open")
-	_check(panel._rows.size() == 2, "receipt has two rows")
-	_check(panel._answer > 0, "order answer is positive")
-	_check(panel._reward > 0, "order reward is positive")
-	var labels_ok := true
-	for button in panel._answer_buttons:
-		var text: String = button.text
-		if not text.ends_with(" koin") or text.contains("  "):
-			labels_ok = false
-	_check(labels_ok, "answer labels show only coin values")
-
-	var order_speech: String = shop._order["speech"]
-	var order_summary: String = shop._order["summary"]
-	_check(shop._customer._bubble_label.text == order_speech, "bubble matches order speech")
-	_check(order_speech.length() > order_summary.length(), "speech is conversational")
-
-	var wrong_index: int = (panel._correct_index + 1) % 3
-	panel._on_answer_pressed(wrong_index)
-	_check(panel.is_open() and panel._attempts == 1, "first wrong answer keeps panel open")
-	_check(panel._feedback_label.text.contains(String(panel._hint)), "first wrong answer shows hint")
-	panel._on_answer_pressed(wrong_index)
-	_check(panel._attempts == 2, "second wrong answer is counted")
-	_check(panel._feedback_label.text.contains(String(panel._steps)), "second wrong answer shows steps")
-
-	var expected_reward: int = panel._reward
-	panel._on_answer_pressed(panel._correct_index)
-	await get_tree().create_timer(1.2).timeout
-
-	_check(not panel.is_open(), "panel closed after correct answer")
-	_check(hud._coins == expected_reward, "coins added by reward")
-	_check(not cat._frozen, "cat unfrozen after transaction")
-	_check(shop._served_count == 1, "served count is 1")
-	_check(shop._customer._state == "leave", "customer leaves after transaction")
-
-	var second_customer := await _wait_until(
-		func() -> bool: return shop._customer != null and shop._customer._state == "wait",
-		20000
+	var music: AudioStreamPlayer = main.get_node("AudioManager/Music")
+	_check(title.visible and not hud.visible, "title gates the game at startup")
+	_check(music.stream != null and music.is_playing(), "background music loads and starts at the title screen")
+	_check(title._video.is_playing(), "menu background video starts and loops")
+	_check(cat._frozen and shop._customer == null, "player and customer are idle before starting")
+	title._show_guide()
+	_check(title._guide_center.visible and title._guide_dim.visible, "guide opens over the menu")
+	title._hide_guide()
+	_check(not title._guide_center.visible and not title._guide_dim.visible, "guide returns to the main menu")
+	title._show_exit_confirm()
+	_check(title._exit_confirm.visible and title._exit_no_button.has_focus(), "exit dialog opens with No selected")
+	_check(title._exit_yes_button.text == "YA, KELUAR" and title._exit_no_button.text == "BATAL", "custom exit dialog shows both labeled choices")
+	_check(title._exit_yes_button.pressed.is_connected(title._confirm_exit), "Yes button is wired to quit the game")
+	title._exit_no_button.pressed.emit()
+	_check(not title._exit_confirm.visible, "No button cancels exit and returns to the menu")
+	var escape_event := InputEventKey.new()
+	escape_event.pressed = true
+	escape_event.physical_keycode = KEY_ESCAPE
+	title._unhandled_input(escape_event)
+	_check(title._exit_confirm.visible, "Escape opens exit confirmation from the title menu")
+	title._exit_no_button.pressed.emit()
+	_check(not title._exit_confirm.visible, "Escape dialog can be cancelled on the title menu")
+	title._start()
+	await _wait_frames(2)
+	_check(shop._session_active and hud.visible and shop._customer != null, "starting begins an endless session")
+	_check(not title._video.is_playing(), "menu background video stops when gameplay starts")
+	main._unhandled_input(escape_event)
+	_check(title.visible and title._exit_confirm.visible and title._exit_from_gameplay, "Escape opens exit confirmation during gameplay")
+	_check(not title._video.visible, "gameplay exit confirmation hides the menu video")
+	title._exit_no_button.pressed.emit()
+	_check(not title.visible and shop._session_active, "No closes the dialog and resumes gameplay")
+	_check(hud._progress_label.text == "Pelanggan 1", "HUD shows the first customer without a fixed cap")
+	_check(await _wait_until(func() -> bool: return shop._waiting), "first customer reaches the checkout")
+	_check(shop._customer._bubble.visible, "customer order bubble is visible")
+	_check(
+		await _wait_until(func() -> bool: return shop._customers.size() == shop.MAX_CUSTOMERS, 12000),
+		"shop fills to five customers without exceeding the limit"
 	)
-	_check(second_customer, "second customer arrived")
-	_check(hud._progress_label.text == "Pelanggan 2/5", "progress shows 2/5")
 
-	# Serve the remaining customers quickly by simulating completed transactions.
-	for i in 3:
-		shop._on_transaction_completed(3)
-		var next_ready := await _wait_until(
-			func() -> bool: return shop._customer != null and shop._customer._state == "wait",
-			20000
-		)
-		_check(next_ready, "customer %d arrived" % (i + 3))
+	# One mistake should cost one heart, but a later correct answer still pays
+	# the base order reward and records the correct accuracy score.
+	shop._start_transaction()
+	_check(panel.is_open() and cat._frozen, "transaction freezes the player")
+	var first_reward: int = panel._reward
+	var wrong_index: int = (panel._correct_index + 1) % panel._answer_buttons.size()
+	panel._on_answer_pressed(wrong_index)
+	_check(shop._hearts_left == 2, "one wrong answer removes one heart")
+	_check(panel._bonus == 0, "mistake cancels the pending combo bonus")
+	panel._on_answer_pressed(panel._correct_index)
+	_check(await _wait_until(func() -> bool: return shop._served_count == 1), "correct answer completes the transaction")
+	_check(shop._coins_earned == first_reward and hud._coins == first_reward, "correct answer pays the order reward")
+	_check(shop._stars_earned == 2 and shop._perfect_count == 0, "one mistake earns two stars")
+	_check(not cat._frozen, "player can move again after a completed transaction")
+	_check(await _wait_until(func() -> bool: return shop._customer != null and shop._waiting), "next customer arrives")
 
-	shop._on_transaction_completed(3)
-	var summary_shown := await _wait_until(func() -> bool: return summary.visible, 20000)
-	_check(summary_shown, "summary shown after fifth customer")
-	_check(summary._customers_value.text == "5", "summary shows five customers")
+	# Two additional mistakes consume the remaining hearts and end the session.
+	shop._start_transaction()
+	for mistake in 2:
+		if not panel.is_open():
+			break
+		wrong_index = (panel._correct_index + 1) % panel._answer_buttons.size()
+		panel._on_answer_pressed(wrong_index)
+		_check(shop._hearts_left == 1 - mistake, "game over mistake %d removes one heart" % (mistake + 1))
+	_check(await _wait_until(func() -> bool: return summary.visible, 5000), "losing the last heart opens the session summary")
+	_check(not shop._session_active and shop._served_count == 1, "failed order is not counted as served")
+	_check(customers.get_child_count() <= 5, "customer count stays within the five-person shop limit")
+	_check(summary._customers_value.text == "1", "summary reports completed customers")
 
-	var expected_total: int = expected_reward + 12
-	_check(shop._served_count == 5, "served count is 5")
-	_check(hud._coins == expected_total, "hud coins match session total")
-	_check(summary._coins_value.text == str(expected_total), "summary shows session coins")
-	_check(cat._frozen, "cat frozen on summary")
-	_check(not hud._progress_panel.visible, "progress hidden on summary")
+	summary._on_play_again()
+	await _wait_frames(3)
+	_check(shop._session_active and shop._served_count == 0, "replay starts a fresh session")
+	_check(shop._hearts_left == 3 and hud._hearts == 3, "replay restores all hearts")
+	_check(hud._coins == 0 and hud._stars == 0, "replay resets run currency and stars")
+	_check(cat.global_position.distance_to(Vector2(256, 176)) < 0.5 and not cat._frozen, "replay resets and unfreezes Alfah")
 
-	await _wait_frames(60)
-	_check(customers.get_child_count() == 0, "no customer spawns on summary")
-
-	_press_interact()
-	await _wait_frames(5)
-
-	_check(not summary.visible, "summary closed on replay")
-	_check(hud._coins == 0, "coins reset on replay")
-	_check(shop._session_active, "session restarted")
-	_check(shop._served_count == 0, "served count reset")
-	_check(shop._customer != null, "customer spawned after replay")
-	_check(hud._progress_panel.visible, "progress visible again")
-	_check(hud._progress_label.text == "Pelanggan 1/5", "progress reset to 1/5")
-	_check(not cat._frozen, "cat unfrozen after replay")
-	_check(cat.global_position.distance_to(Vector2(256, 176)) < 0.5, "cat reset to start position on replay")
-	_check(cat._facing == "down", "cat faces down on replay")
-	_check(not shop._player_near, "player not near counter after replay")
+	var record := Records.submit(12, 4, 9, 2, 3, record_path)
+	_check(bool(record.get("new_customers")) and int(Records.load_records(record_path).get("best_customers", 0)) == 4, "records persist using the supplied test path")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(record_path))
+	Records.path_override = ""
