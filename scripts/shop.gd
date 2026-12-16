@@ -12,10 +12,10 @@ const CUSTOMER_SPAWN := Vector2(256, 336)
 const CUSTOMER_SPOT := Vector2(256, 118)
 const CUSTOMER_TINTS: Array[Color] = [
 	Color(1, 1, 1, 1),
-	Color(1, 0.88, 0.9, 1),
-	Color(0.86, 0.92, 1, 1),
-	Color(0.9, 1, 0.88, 1),
-	Color(1, 0.96, 0.82, 1),
+	Color(1, 0.72, 0.78, 1),
+	Color(0.68, 0.82, 1, 1),
+	Color(0.78, 1, 0.84, 1),
+	Color(1, 0.88, 0.62, 1),
 ]
 
 @onready var _cat = $Cat
@@ -39,6 +39,14 @@ func _ready() -> void:
 	_rng.randomize()
 	_hud = get_tree().get_first_node_in_group("hud")
 	_panel = get_tree().get_first_node_in_group("transaction_panel")
+	if _hud == null and get_parent() != null:
+		_hud = get_parent().get_node_or_null("HUD")
+	if _panel == null and get_parent() != null:
+		_panel = get_parent().get_node_or_null("TransactionPanel")
+	if _hud == null or _panel == null:
+		_cat.set_frozen(true)
+		push_warning("Shop needs HUD and TransactionPanel siblings/groups to run a session.")
+		return
 	_panel.transaction_completed.connect(_on_transaction_completed)
 	_interaction_area.body_entered.connect(_on_interaction_body_entered)
 	_interaction_area.body_exited.connect(_on_interaction_body_exited)
@@ -47,6 +55,9 @@ func _ready() -> void:
 
 
 func start_session() -> void:
+	if _hud == null or _panel == null:
+		push_warning("Cannot start a session without HUD and TransactionPanel.")
+		return
 	_clear_customer()
 	_session_active = true
 	_served_count = 0
@@ -74,7 +85,8 @@ func _spawn_customer() -> void:
 	_customer.setup(
 		_order,
 		CUSTOMER_TINTS[_rng.randi_range(0, CUSTOMER_TINTS.size() - 1)],
-		CUSTOMER_SPOT
+		CUSTOMER_SPOT,
+		_cat
 	)
 	_customer.arrived.connect(_on_customer_arrived)
 	_customer.left.connect(_on_customer_left)
@@ -85,6 +97,8 @@ func _spawn_customer() -> void:
 
 
 func _update_prompt() -> void:
+	if _hud == null or _panel == null:
+		return
 	_hud.set_prompt_visible(
 		_session_active and _player_near and _waiting and not _served and not _panel.is_open()
 	)
@@ -123,7 +137,7 @@ func _on_interaction_body_exited(body: Node2D) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _panel.is_open() or not _session_active:
+	if _panel == null or _panel.is_open() or not _session_active:
 		return
 	if _player_near and _waiting and not _served and event.is_action_pressed("interact"):
 		get_viewport().set_input_as_handled()

@@ -88,10 +88,12 @@ texture = ExtResource("7_gondola")
 
 [node name="GondolaIsland3" type="Sprite2D" parent="."]
 position = Vector2(144, 236)
+flip_h = true
 texture = ExtResource("7_gondola")
 
 [node name="GondolaIsland4" type="Sprite2D" parent="."]
 position = Vector2(368, 236)
+flip_h = true
 texture = ExtResource("7_gondola")
 
 [node name="CheckoutBack" type="Sprite2D" parent="." unique_id=1792394419]

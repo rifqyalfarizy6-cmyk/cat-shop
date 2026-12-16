@@ -1,5 +1,7 @@
 extends Node
 
+const OrderFactory = preload("res://scripts/order_factory.gd")
+
 var _fails: Array[String] = []
 
 
@@ -40,6 +42,21 @@ func _press_interact() -> void:
 	Input.parse_input_event(press)
 
 
+func _hold_until(predicate: Callable, action: StringName, timeout_ms: int) -> bool:
+	Input.action_press(action)
+	var deadline := Time.get_ticks_msec() + timeout_ms
+	var done := false
+	while Time.get_ticks_msec() < deadline:
+		if predicate.call():
+			done = true
+			break
+		await get_tree().process_frame
+	Input.action_release(action)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	return done
+
+
 func _run() -> void:
 	var main: Node = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
@@ -52,6 +69,28 @@ func _run() -> void:
 	var summary = main.get_node("SummaryScreen")
 	var cat = shop.get_node("Cat")
 	var customers: Node = shop.get_node("Customers")
+
+	# Every generated order must be playable: positive answer/reward, two
+	# receipt rows, a bubble sentence, and enough distinct wrong options.
+	var factory_rng := RandomNumberGenerator.new()
+	factory_rng.seed = 12345
+	var seen_types := {}
+	var orders_ok := true
+	for i in 300:
+		var generated: Dictionary = OrderFactory.create(factory_rng)
+		seen_types[String(generated.get("type", ""))] = true
+		var answer: int = int(generated.get("answer", 0))
+		var distractors: Array = Array(generated.get("distractors", []))
+		var wrong_set := {}
+		for candidate in distractors:
+			var value := int(candidate)
+			if value > 0 and value != answer:
+				wrong_set[value] = true
+		var distinct_wrong: int = wrong_set.size()
+		if answer <= 0 or int(generated.get("reward", 0)) <= 0 or Array(generated.get("rows", [])).size() != 2 or String(generated.get("speech", "")).is_empty() or distinct_wrong < 2:
+			orders_ok = false
+	_check(orders_ok, "300 generated orders are valid")
+	_check(seen_types.size() == 3, "all three question types are generated")
 
 	# Title screen gates the session.
 	_check(title.visible, "title screen visible at start")
@@ -72,16 +111,28 @@ func _run() -> void:
 	_check(not cat._frozen, "cat unfrozen after start")
 	_check(shop._order.has("speech"), "order created")
 
-	var arrived := await _wait_until(func() -> bool: return shop._waiting, 20000)
-	_check(arrived, "first customer arrived")
+	# Catie starts in the customer's straight-line aisle. The customer must
+	# steer around her and still arrive at the counter.
+	var min_customer_cat_distance := 9999.0
+	var arrival_deadline := Time.get_ticks_msec() + 20000
+	while Time.get_ticks_msec() < arrival_deadline and not shop._waiting:
+		if shop._customer != null:
+			var distance: float = shop._customer.global_position.distance_to(cat.global_position)
+			min_customer_cat_distance = minf(min_customer_cat_distance, distance)
+		await get_tree().process_frame
+	_check(shop._waiting, "first customer arrived")
+	_check(min_customer_cat_distance > 10.0, "customer does not walk through the cat")
 	_check(customers.get_child_count() == 1, "one customer on screen")
 	_check(shop._customer._bubble.visible, "order bubble visible")
 	_check(not shop._player_near, "player starts away from the counter")
 
-	# The cat must walk behind the counter before it can serve.
-	cat.global_position = shop.get_node("InteractionArea").global_position
-	var near := await _wait_until(func() -> bool: return shop._player_near, 2000)
-	_check(near, "player near counter after walking up")
+	# The cat must walk around the checkout and behind it before serving:
+	# left into the open lane, up beside the counter, then right behind it.
+	var walked_left := await _hold_until(func() -> bool: return cat.global_position.x <= 208.0, "move_left", 5000)
+	var walked_up := await _hold_until(func() -> bool: return cat.global_position.y <= 45.0, "move_up", 8000)
+	var walked_behind := await _hold_until(func() -> bool: return shop._player_near, "move_right", 5000)
+	_check(walked_left and walked_up and walked_behind, "cat walks behind the counter")
+	_check(shop._player_near, "player near counter after walking behind it")
 	_check(hud._prompt_panel.visible, "prompt shown while waiting")
 
 	_press_interact()
@@ -103,6 +154,14 @@ func _run() -> void:
 	var order_summary: String = shop._order["summary"]
 	_check(shop._customer._bubble_label.text == order_speech, "bubble matches order speech")
 	_check(order_speech.length() > order_summary.length(), "speech is conversational")
+
+	var wrong_index: int = (panel._correct_index + 1) % 3
+	panel._on_answer_pressed(wrong_index)
+	_check(panel.is_open() and panel._attempts == 1, "first wrong answer keeps panel open")
+	_check(panel._feedback_label.text.contains(String(panel._hint)), "first wrong answer shows hint")
+	panel._on_answer_pressed(wrong_index)
+	_check(panel._attempts == 2, "second wrong answer is counted")
+	_check(panel._feedback_label.text.contains(String(panel._steps)), "second wrong answer shows steps")
 
 	var expected_reward: int = panel._reward
 	panel._on_answer_pressed(panel._correct_index)

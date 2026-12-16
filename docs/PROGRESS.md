@@ -20,7 +20,10 @@ Commit stabil terakhir: commit terbaru di `main` (lihat `git log -1`).
 - Koin bertambah sebesar nilai belanja.
 - Ringkasan sesi dan tombol MAIN LAGI.
 - Build Windows sudah dibuat dan diuji di luar Godot.
-- Smoke test otomatis untuk alur judul sampai main lagi.
+- Smoke test otomatis untuk alur judul sampai main lagi. Smoke test sekarang juga menjalankan Catie secara alami ke belakang kasir, menguji dua jawaban salah, memvalidasi 300 soal acak, dan memastikan customer tidak berjalan menembus Catie.
+- Test collision permanen di `tests/collision_test.tscn` untuk semua collider utama dan kasus customer berhenti di samping Catie bila titik tunggu ditempati.
+- Texture prop dibersihkan menjadi alpha biner dengan palet RGB maksimal 64 warna agar tepian lebih tegas dan konsisten dengan pixel art lain.
+- Asset sumber lama yang tidak dipakai (`Catie.jpg` dan `cat_placeholder.png`) diarsipkan keluar repo ke folder `kebutuhan game/source_archive/`.
 
 ## Sedang dikerjakan
 
@@ -41,7 +44,7 @@ Commit stabil terakhir: commit terbaru di `main` (lihat `git log -1`).
 
 - Customer masih memakai sprite Catie dengan tint warna berbeda.
 - Bubble customer sengaja diletakkan di kiri customer supaya tidak menutup Catie yang berdiri di belakang kasir. Kalau kalimatnya terlalu panjang, bubble bisa keluar dari tepi layar saat kamera sedang di batas.
-- Gondola baris bawah memakai sprite gondola minuman yang sama dengan baris tengah, karena belum ada aset rak sayur seperti di referensi.
+- Gondola baris bawah masih memakai sprite gondola minuman yang sama dengan baris tengah (dicerminkan horizontal), karena belum ada aset rak sayur seperti di referensi.
 - Folder `build/` tidak masuk repository, jadi build harus dibuat sendiri atau diunduh dari Releases.
 - Project masih berada di folder OneDrive. Sinkronisasi sebaiknya dipause saat mengerjakan atau build.
 - Belum ada CI. Smoke test dijalankan manual sebelum push.
