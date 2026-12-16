@@ -1,0 +1,89 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/customers/kapibara/frames/kapibara_down_0.png" id="1_kapibara1"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/kapibara/frames/kapibara_down_1.png" id="2_kapibara2"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/kapibara/frames/kapibara_down_2.png" id="3_kapibara3"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/kapibara/frames/kapibara_down_3.png" id="4_kapibara4"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/kapibara/frames/kapibara_left_0.png" id="5_kapibara5"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/kapibara/frames/kapibara_left_1.png" id="6_kapibara6"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/kapibara/frames/kapibara_left_2.png" id="7_kapibara7"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/kapibara/frames/kapibara_left_3.png" id="8_kapibara8"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/kapibara/frames/kapibara_right_0.png" id="9_kapibara9"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/kapibara/frames/kapibara_right_1.png" id="10_kapibara10"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/kapibara/frames/kapibara_right_2.png" id="11_kapibara11"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/kapibara/frames/kapibara_right_3.png" id="12_kapibara12"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/kapibara/frames/kapibara_up_0.png" id="13_kapibara13"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/kapibara/frames/kapibara_up_1.png" id="14_kapibara14"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/kapibara/frames/kapibara_up_2.png" id="15_kapibara15"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/kapibara/frames/kapibara_up_3.png" id="16_kapibara16"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_kapibara1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_kapibara2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kapibara3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_kapibara4")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_kapibara5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_kapibara6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_kapibara7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_kapibara8")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_kapibara9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_kapibara10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_kapibara11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_kapibara12")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_kapibara13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_kapibara14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_kapibara15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_kapibara16")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 8.0
+}]

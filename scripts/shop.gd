@@ -10,12 +10,10 @@ const CUSTOMER_SPAWN := Vector2(256, 336)
 # Directly in front of the checkout (checkout spans x 208..304, y 55..106),
 # centered on it and just below its front edge so the customer stands at the till.
 const CUSTOMER_SPOT := Vector2(256, 118)
-const CUSTOMER_TINTS: Array[Color] = [
-	Color(1, 1, 1, 1),
-	Color(1, 0.72, 0.78, 1),
-	Color(0.68, 0.82, 1, 1),
-	Color(0.78, 1, 0.84, 1),
-	Color(1, 0.88, 0.62, 1),
+const CUSTOMER_FRAMES: Array[SpriteFrames] = [
+	preload("res://assets/characters/customers/anjing/anjing_frames.tres"),
+	preload("res://assets/characters/customers/kapibara/kapibara_frames.tres"),
+	preload("res://assets/characters/customers/pinguin/pinguin_frames.tres"),
 ]
 
 @onready var _cat = $Cat
@@ -84,7 +82,7 @@ func _spawn_customer() -> void:
 	_customer.position = CUSTOMER_SPAWN
 	_customer.setup(
 		_order,
-		CUSTOMER_TINTS[_rng.randi_range(0, CUSTOMER_TINTS.size() - 1)],
+		CUSTOMER_FRAMES[_rng.randi_range(0, CUSTOMER_FRAMES.size() - 1)],
 		CUSTOMER_SPOT,
 		_cat
 	)

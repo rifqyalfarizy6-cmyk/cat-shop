@@ -1,0 +1,89 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/customers/pinguin/frames/pinguin_down_0.png" id="1_pinguin1"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/pinguin/frames/pinguin_down_1.png" id="2_pinguin2"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/pinguin/frames/pinguin_down_2.png" id="3_pinguin3"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/pinguin/frames/pinguin_down_3.png" id="4_pinguin4"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/pinguin/frames/pinguin_left_0.png" id="5_pinguin5"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/pinguin/frames/pinguin_left_1.png" id="6_pinguin6"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/pinguin/frames/pinguin_left_2.png" id="7_pinguin7"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/pinguin/frames/pinguin_left_3.png" id="8_pinguin8"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/pinguin/frames/pinguin_right_0.png" id="9_pinguin9"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/pinguin/frames/pinguin_right_1.png" id="10_pinguin10"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/pinguin/frames/pinguin_right_2.png" id="11_pinguin11"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/pinguin/frames/pinguin_right_3.png" id="12_pinguin12"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/pinguin/frames/pinguin_up_0.png" id="13_pinguin13"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/pinguin/frames/pinguin_up_1.png" id="14_pinguin14"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/pinguin/frames/pinguin_up_2.png" id="15_pinguin15"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/pinguin/frames/pinguin_up_3.png" id="16_pinguin16"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_pinguin1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_pinguin2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_pinguin3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_pinguin4")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_pinguin5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_pinguin6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_pinguin7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_pinguin8")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_pinguin9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_pinguin10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_pinguin11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_pinguin12")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_pinguin13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_pinguin14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_pinguin15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_pinguin16")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 8.0
+}]

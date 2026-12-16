@@ -24,6 +24,7 @@ Commit stabil terakhir: commit terbaru di `main` (lihat `git log -1`).
 - Test collision permanen di `tests/collision_test.tscn` untuk semua collider utama dan kasus customer berhenti di samping Catie bila titik tunggu ditempati.
 - Texture prop dibersihkan menjadi alpha biner dengan palet RGB maksimal 64 warna agar tepian lebih tegas dan konsisten dengan pixel art lain.
 - Asset sumber lama yang tidak dipakai (`Catie.jpg` dan `cat_placeholder.png`) diarsipkan keluar repo ke folder `kebutuhan game/source_archive/`.
+- Customer tidak lagi memakai sprite Catie. Tiga spesies customer dari folder `kebutuhan game/customer/` (anjing putih corak, kapibara, pinguin) dipotong per frame menjadi 16x16 di `assets/characters/customers/` dan dipilih acak untuk setiap pelanggan.
 
 ## Sedang dikerjakan
 
@@ -37,12 +38,10 @@ Commit stabil terakhir: commit terbaru di `main` (lihat `git log -1`).
 4. Petunjuk singkat untuk pelanggan pertama, termasuk arah ke belakang konter.
 5. Efek suara.
 6. Ikon item di struk.
-7. Varian customer.
-8. Dekorasi interior tambahan, bayangan, dan animasi pintu.
+7. Dekorasi interior tambahan, bayangan, dan animasi pintu.
 
 ## Masalah yang diketahui
 
-- Customer masih memakai sprite Catie dengan tint warna berbeda.
 - Bubble customer sengaja diletakkan di kiri customer supaya tidak menutup Catie yang berdiri di belakang kasir. Kalau kalimatnya terlalu panjang, bubble bisa keluar dari tepi layar saat kamera sedang di batas.
 - Gondola baris bawah masih memakai sprite gondola minuman yang sama dengan baris tengah (dicerminkan horizontal), karena belum ada aset rak sayur seperti di referensi.
 - Folder `build/` tidak masuk repository, jadi build harus dibuat sendiri atau diunduh dari Releases.

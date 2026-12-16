@@ -22,6 +22,7 @@ Yang sudah bisa dipakai:
 - Tiga jenis soal: perkalian, penjumlahan, dan kembalian.
 - Jawaban salah memberi petunjuk. Salah dua kali menampilkan langkah hitungnya.
 - Koin bertambah setelah jawaban benar.
+- Customer memakai tiga spesies asli (anjing, kapibara, pinguin) dari `assets/characters/customers/`, bukan lagi sprite Catie.
 - Ringkasan sesi dan tombol MAIN LAGI.
 - Build Windows sudah pernah dibuat dan dijalankan di luar Godot.
 
@@ -29,7 +30,6 @@ Yang belum:
 
 - Suara. Belum ada bell pintu, suara benar/salah, atau musik.
 - Ikon item di struk. Sekarang barang masih berupa teks.
-- Varian customer asli. Untuk sementara customer hanya Catie dengan warna berbeda.
 - Dekorasi interior tambahan, bayangan, dan animasi pintu. Rak, kulkas, tanaman, jam, poster, dan karpet sudah ada, tapi ruangannya masih bisa diisi lebih banyak.
 - Antrean pelanggan. Sekarang customer datang satu per satu, belum ada barisan.
 
@@ -213,8 +213,7 @@ Urutan yang saya mau kerjakan, tapi bisa berubah:
 4. Petunjuk singkat untuk pelanggan pertama, terutama arah ke sisi belakang konter.
 5. Efek suara.
 6. Ikon item di struk.
-7. Varian customer.
-8. Dekorasi interior tambahan: rak panjang, etalase, bayangan, dan animasi pintu.
+7. Dekorasi interior tambahan: rak panjang, etalase, bayangan, dan animasi pintu.
 
 Kalau kamu mau ambil salah satu, bilang saja supaya kita tidak mengerjakan hal yang sama.
 

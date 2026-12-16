@@ -1,0 +1,89 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/customers/anjing/frames/anjing_down_0.png" id="1_anjing1"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/anjing/frames/anjing_down_1.png" id="2_anjing2"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/anjing/frames/anjing_down_2.png" id="3_anjing3"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/anjing/frames/anjing_down_3.png" id="4_anjing4"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/anjing/frames/anjing_left_0.png" id="5_anjing5"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/anjing/frames/anjing_left_1.png" id="6_anjing6"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/anjing/frames/anjing_left_2.png" id="7_anjing7"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/anjing/frames/anjing_left_3.png" id="8_anjing8"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/anjing/frames/anjing_right_0.png" id="9_anjing9"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/anjing/frames/anjing_right_1.png" id="10_anjing10"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/anjing/frames/anjing_right_2.png" id="11_anjing11"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/anjing/frames/anjing_right_3.png" id="12_anjing12"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/anjing/frames/anjing_up_0.png" id="13_anjing13"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/anjing/frames/anjing_up_1.png" id="14_anjing14"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/anjing/frames/anjing_up_2.png" id="15_anjing15"]
+[ext_resource type="Texture2D" path="res://assets/characters/customers/anjing/frames/anjing_up_3.png" id="16_anjing16"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_anjing1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_anjing2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_anjing3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_anjing4")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_anjing5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_anjing6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_anjing7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_anjing8")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_anjing9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_anjing10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_anjing11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_anjing12")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_anjing13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_anjing14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_anjing15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_anjing16")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 8.0
+}]

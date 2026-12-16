@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/customer.gd" id="1_customer"]
-[ext_resource type="SpriteFrames" path="res://assets/characters/cat/catie_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/customers/anjing/anjing_frames.tres" id="2_frames"]
 [ext_resource type="Theme" path="res://assets/ui/theme/ui_theme.tres" id="3_theme"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bubble"]

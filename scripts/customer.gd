@@ -1,5 +1,5 @@
 extends Node2D
-# Placeholder customer: walks in, waits with an order bubble, then leaves.
+# Customer (anjing, kapibara, atau pinguin): walks in, waits with an order bubble, then leaves.
 # The order dictionary is created by OrderFactory and passed in by the shop.
 
 signal arrived
@@ -22,9 +22,11 @@ var _goal_offset := Vector2.ZERO
 var _goal_chosen := false
 
 
-func setup(order: Dictionary, tint: Color, target: Vector2, blocker: Node2D = null) -> void:
+func setup(order: Dictionary, frames: SpriteFrames, target: Vector2, blocker: Node2D = null) -> void:
 	_bubble_label.text = String(order.get("speech", "Pesanan"))
-	_sprite.modulate = tint
+	if frames != null:
+		_sprite.sprite_frames = frames
+	_sprite.modulate = Color.WHITE
 	_target = target
 	_blocker = blocker
 	_goal_offset = Vector2.ZERO
