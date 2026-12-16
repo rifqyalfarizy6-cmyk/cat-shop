@@ -22,7 +22,10 @@ size = Vector2(16, 288)
 size = Vector2(16, 288)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m4ofw"]
-size = Vector2(88, 30)
+size = Vector2(64, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_counter_back"]
+size = Vector2(34, 26)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_shelf"]
 size = Vector2(52, 57)
@@ -37,7 +40,7 @@ size = Vector2(30, 37)
 size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_interact"]
-size = Vector2(88, 20)
+size = Vector2(64, 32)
 
 [node name="Shop" type="Node2D" unique_id=794181742]
 script = ExtResource("3_shop")
@@ -75,7 +78,7 @@ position = Vector2(224, 211)
 texture = ExtResource("7_gondola")
 
 [node name="Checkout" type="Sprite2D" parent="."]
-position = Vector2(288, 88)
+position = Vector2(288, 99)
 texture = ExtResource("8_checkout")
 
 [node name="Cat" parent="." unique_id=522478825 instance=ExtResource("2_1l46r")]
@@ -84,7 +87,7 @@ position = Vector2(288, 176)
 [node name="Customers" type="Node2D" parent="." unique_id=905518377]
 
 [node name="InteractionArea" type="Area2D" parent="." unique_id=1873926541]
-position = Vector2(288, 90)
+position = Vector2(288, 74)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1047293182]
 shape = SubResource("RectangleShape2D_interact")
@@ -108,8 +111,12 @@ position = Vector2(504, 160)
 shape = SubResource("RectangleShape2D_y6sft")
 
 [node name="Counter" type="CollisionShape2D" parent="Colliders" unique_id=1325545936]
-position = Vector2(288, 113)
+position = Vector2(288, 110)
 shape = SubResource("RectangleShape2D_m4ofw")
+
+[node name="CounterBack" type="CollisionShape2D" parent="Colliders"]
+position = Vector2(278, 82)
+shape = SubResource("RectangleShape2D_counter_back")
 
 [node name="ShelfTop" type="CollisionShape2D" parent="Colliders"]
 position = Vector2(96, 46)
