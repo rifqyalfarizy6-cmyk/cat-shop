@@ -8,13 +8,15 @@ README ini saya tulis sambil jalan, jadi kalau ada bagian yang kurang jelas atau
 
 ## Status terakhir
 
-Update 16 Desember 2026, commit `2a07895`.
+Update 16 Desember 2026, commit terbaru di `main`.
 
 Yang sudah bisa dipakai:
 
 - Layar judul dengan tombol MULAI.
-- Sesi berisi 5 pelanggan. Customer datang, menunggu di konter, lalu pergi setelah dilayani.
-- Bubble percakapan customer yang menyebut pesanannya, misalnya "Ini 3 ekor ikan. Totalnya berapa ya?".
+- Toko yang lebih luas dari layar. Kamera mengikuti Catie dengan batas ruangan, jadi pemain bisa berkeliling tanpa kehilangan tokonya.
+- Pintu oranye di dinding kanan. Customer masuk lewat pintu itu, berjalan ke konter, lalu pergi lagi setelah dilayani.
+- Meja konter dengan register. Customer menunggu di sisi depan; Catie harus berjalan ke sisi belakang konter dulu sebelum bisa melayani.
+- Sesi berisi 5 pelanggan. Bubble percakapan customer menyebut pesanannya, misalnya "Ini 3 ekor ikan. Totalnya berapa ya?".
 - Panel transaksi berisi struk dua kolom dan tiga pilihan jawaban.
 - Tiga jenis soal: perkalian, penjumlahan, dan kembalian.
 - Jawaban salah memberi petunjuk. Salah dua kali menampilkan langkah hitungnya.
@@ -27,7 +29,8 @@ Yang belum:
 - Suara. Belum ada bell pintu, suara benar/salah, atau musik.
 - Ikon item di struk. Sekarang barang masih berupa teks.
 - Varian customer asli. Untuk sementara customer hanya Catie dengan warna berbeda.
-- Interior final, stok barang, dan antrean pelanggan. Ini sengaja belum disentuh supaya alur inti tetap stabil.
+- Dekorasi interior tambahan, bayangan, dan animasi pintu. Rak, kulkas, tanaman, jam, poster, dan karpet sudah ada, tapi ruangannya masih bisa diisi lebih banyak.
+- Antrean pelanggan. Sekarang customer datang satu per satu, belum ada barisan.
 
 Build terakhir ada di `build/CatShop.exe`. Folder `build/` tidak masuk Git, jadi kalau kamu clone repo ini, kamu perlu build sendiri.
 
@@ -77,8 +80,8 @@ Catie dibekukan saat panel transaksi, layar judul, atau ringkasan terbuka. Ini s
 ## Alur main
 
 1. Game dibuka, layar judul muncul. Tekan `E`, `Enter`, `Spasi`, atau klik MULAI.
-2. Customer pertama masuk dari kanan dan berhenti di dekat konter.
-3. Dekati konter. Prompt `E - LAYANI` muncul kalau ada customer yang menunggu.
+2. Customer pertama masuk lewat pintu di dinding kanan, berjalan ke sisi depan konter, lalu berhenti di atas karpet.
+3. Catie mulai di depan konter. Jalan memutar ke sisi belakang konter. Prompt `E - LAYANI` hanya muncul di sana, saat ada customer yang menunggu.
 4. Tekan `E`. Panel transaksi terbuka dan menampilkan pesanan customer tersebut.
 5. Pilih satu dari tiga jawaban. Bisa pakai tombol angka atau klik.
 6. Jawaban benar: struk menampilkan hasil, kotak umpan balik jadi hijau, koin masuk, lalu panel tertutup.
@@ -133,15 +136,15 @@ cat-shop/
 │       ├── title_screen.tscn
 │       └── summary_screen.tscn
 └── scripts/
-    ├── main.gd                    # penghubung judul, sesi, ringkasan
-    ├── shop.gd                    # sesi 5 pelanggan dan interaksi
-    ├── cat.gd                     # gerak, animasi, freeze
-    ├── customer.gd                # masuk, menunggu, pergi
-    ├── order_factory.gd           # sumber data soal dan kalimat
-    ├── hud.gd
-    ├── transaction_panel.gd
-    ├── title_screen.gd
-    └── summary_screen.gd
+	├── main.gd                    # penghubung judul, sesi, ringkasan
+	├── shop.gd                    # sesi 5 pelanggan dan interaksi
+	├── cat.gd                     # gerak, animasi, freeze
+	├── customer.gd                # masuk, menunggu, pergi
+	├── order_factory.gd           # sumber data soal dan kalimat
+	├── hud.gd
+	├── transaction_panel.gd
+	├── title_screen.gd
+	└── summary_screen.gd
 ```
 
 Urutan layer UI dari bawah ke atas: panel transaksi (10), HUD (20), ringkasan (30), layar judul (40). Koin tetap kelihatan saat panel terbuka karena HUD ada di atas panel, sementara prompt interaksi disembunyikan selama transaksi.
@@ -185,7 +188,9 @@ Kalau muncul `SMOKE_OK`, alur judul, sesi, transaksi, ringkasan, dan main lagi m
 
 ### Gaya visual
 
-Palet warnanya belum saya kunci, tapi usahakan tetap dekat dengan warna yang sudah ada: krem, cokelat kayu, biru gelap, dan aksen emas. UI memakai font Silkscreen ukuran 8. Kalau menambah teks, pakai ukuran kelipatan 8 supaya tetap tajam.
+Palet interior sekarang mengikuti referensi di `kebutuhan game/referensi interior.jpg`: krem `#ECDBC7` dan tan `#D2B497` untuk lantai, hijau `#6BB94F` untuk dinding, krem `#F2EEE6` untuk lis, dan biru abu `#6B7992` untuk konter. Aset referensi itu hanya dipakai sebagai arah warna dan proporsi, bukan untuk dicolak. UI memakai font Silkscreen ukuran 8. Kalau menambah teks, pakai ukuran kelipatan 8 supaya tetap tajam.
+
+Rug dan register adalah `Sprite2D` di `assets/environment/props/`, bukan tile. Kalau mau menambah dekorasi yang menempel di lantai atau konter, cara ini lebih gampang daripada menambah atlas baru.
 
 Jangan mengubah viewport, stretch mode, atau filter tekstur. Pengaturan itu yang bikin seluruh game tetap pixel-perfect.
 
@@ -204,10 +209,11 @@ Urutan yang saya mau kerjakan, tapi bisa berubah:
 1. Kesulitan soal bertingkat untuk 5 pelanggan.
 2. Rekor koin sesi di layar ringkasan.
 3. Animasi koin masuk ke HUD.
-4. Petunjuk singkat untuk pelanggan pertama.
+4. Petunjuk singkat untuk pelanggan pertama, terutama arah ke sisi belakang konter.
 5. Efek suara.
 6. Ikon item di struk.
-7. Varian customer dan interior final.
+7. Varian customer.
+8. Dekorasi interior tambahan: rak panjang, etalase, bayangan, dan animasi pintu.
 
 Kalau kamu mau ambil salah satu, bilang saja supaya kita tidak mengerjakan hal yang sama.
 

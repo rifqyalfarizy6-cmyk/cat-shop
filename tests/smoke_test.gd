@@ -23,8 +23,10 @@ func _wait_frames(count: int) -> void:
 		await get_tree().process_frame
 
 
-func _wait_until(predicate: Callable, max_frames: int) -> bool:
-	for i in max_frames:
+func _wait_until(predicate: Callable, timeout_ms: int) -> bool:
+	# Real-time timeout: headless frame rates vary, walking speed does not.
+	var deadline := Time.get_ticks_msec() + timeout_ms
+	while Time.get_ticks_msec() < deadline:
 		if predicate.call():
 			return true
 		await get_tree().process_frame
@@ -70,14 +72,16 @@ func _run() -> void:
 	_check(not cat._frozen, "cat unfrozen after start")
 	_check(shop._order.has("speech"), "order created")
 
-	var arrived := await _wait_until(func() -> bool: return shop._waiting, 600)
+	var arrived := await _wait_until(func() -> bool: return shop._waiting, 20000)
 	_check(arrived, "first customer arrived")
 	_check(customers.get_child_count() == 1, "one customer on screen")
 	_check(shop._customer._bubble.visible, "order bubble visible")
+	_check(not shop._player_near, "player starts away from the counter")
 
-	# Cat starts inside the interaction area; wait for physics overlap.
-	await _wait_frames(10)
-	_check(shop._player_near, "player near counter")
+	# The cat must walk behind the counter before it can serve.
+	cat.global_position = shop.get_node("InteractionArea").global_position
+	var near := await _wait_until(func() -> bool: return shop._player_near, 2000)
+	_check(near, "player near counter after walking up")
 	_check(hud._prompt_panel.visible, "prompt shown while waiting")
 
 	_press_interact()
@@ -112,7 +116,7 @@ func _run() -> void:
 
 	var second_customer := await _wait_until(
 		func() -> bool: return shop._customer != null and shop._customer._state == "wait",
-		900
+		20000
 	)
 	_check(second_customer, "second customer arrived")
 	_check(hud._progress_label.text == "Pelanggan 2/5", "progress shows 2/5")
@@ -122,12 +126,12 @@ func _run() -> void:
 		shop._on_transaction_completed(3)
 		var next_ready := await _wait_until(
 			func() -> bool: return shop._customer != null and shop._customer._state == "wait",
-			900
+			20000
 		)
 		_check(next_ready, "customer %d arrived" % (i + 3))
 
 	shop._on_transaction_completed(3)
-	var summary_shown := await _wait_until(func() -> bool: return summary.visible, 900)
+	var summary_shown := await _wait_until(func() -> bool: return summary.visible, 20000)
 	_check(summary_shown, "summary shown after fifth customer")
 	_check(summary._customers_value.text == "5", "summary shows five customers")
 

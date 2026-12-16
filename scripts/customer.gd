@@ -5,8 +5,8 @@ extends Node2D
 signal arrived
 signal left
 
-const WALK_SPEED := 42.0
-const LEAVE_TARGET_X := 296.0
+const WALK_SPEED := 64.0
+const LEAVE_TARGET := Vector2(528, 224)
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _bubble: Control = $Bubble
@@ -30,7 +30,7 @@ func leave() -> void:
 	if _state == "leave":
 		return
 	_bubble.visible = false
-	_target = Vector2(LEAVE_TARGET_X, position.y)
+	_target = LEAVE_TARGET
 	_state = "leave"
 	_play_walk()
 
@@ -56,7 +56,7 @@ func _process(delta: float) -> void:
 
 func _arrive() -> void:
 	_state = "wait"
-	_facing = "left"
+	_facing = "up"
 	_show_idle()
 	_bubble.visible = true
 	arrived.emit()

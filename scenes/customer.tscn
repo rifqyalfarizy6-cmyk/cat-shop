@@ -27,9 +27,9 @@ sprite_frames = ExtResource("2_frames")
 animation = &"walk_left"
 
 [node name="Bubble" type="PanelContainer" parent="."]
-offset_left = -48.0
+offset_left = 8.0
 offset_top = -16.0
-offset_right = 48.0
+offset_right = 104.0
 offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 0

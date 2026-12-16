@@ -11,7 +11,6 @@
 script = ExtResource("6_main")
 
 [node name="Shop" type="Node2D" parent="." unique_id=794181742 instance=ExtResource("1_o5qli")]
-position = Vector2(16, 18)
 
 [node name="HUD" parent="." instance=ExtResource("2_hud")]
 

@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://cqpu5yent2c5r" path="res://assets/environment/tiles/wall_placeholder.png" id="2_j0i3c"]
 [ext_resource type="Texture2D" uid="uid://bqoevokfjn3v6" path="res://assets/environment/tiles/counter_placeholder.png" id="3_xm84q"]
 [ext_resource type="Texture2D" uid="uid://d31dak5ld538f" path="res://assets/environment/tiles/mat_placeholder.png" id="4_roe6m"]
+[ext_resource type="Texture2D" path="res://assets/environment/tiles/door_placeholder.png" id="5_door"]
+[ext_resource type="Texture2D" path="res://assets/environment/tiles/props_placeholder.png" id="6_props"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p4b1c"]
 texture = ExtResource("1_tvbsk")
@@ -32,8 +34,26 @@ texture = ExtResource("4_roe6m")
 0:0/0 = 0
 1:0/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_door"]
+texture = ExtResource("5_door")
+0:0/0 = 0
+1:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_props"]
+texture = ExtResource("6_props")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+
 [resource]
 sources/0 = SubResource("TileSetAtlasSource_p4b1c")
 sources/1 = SubResource("TileSetAtlasSource_ht6cy")
 sources/2 = SubResource("TileSetAtlasSource_x006q")
 sources/3 = SubResource("TileSetAtlasSource_gfwr7")
+sources/4 = SubResource("TileSetAtlasSource_door")
+sources/5 = SubResource("TileSetAtlasSource_props")

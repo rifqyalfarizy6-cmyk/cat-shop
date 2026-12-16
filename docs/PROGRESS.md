@@ -2,11 +2,14 @@
 
 Terakhir diperbarui: 16 Desember 2026
 
-Commit stabil terakhir: `2a07895`
+Commit stabil terakhir: commit terbaru di `main` (lihat `git log -1`).
 
 ## Sudah selesai
 
 - Layar judul dengan tombol MULAI, bisa lewat tombol E, Enter, Spasi, atau klik.
+- Toko diperluas menjadi 512x320 piksel dengan kamera yang mengikuti Catie dan batas di tepi ruangan.
+- Pintu oranye di dinding kanan, karpet, rak, kulkas, tanaman, jam, dan poster. Semua digambar sendiri dengan palet dari referensi interior.
+- Konter punya register dan collider. Customer berjalan dari pintu ke sisi depan konter; Catie harus ke sisi belakang untuk memunculkan prompt.
 - Sesi 5 pelanggan dengan progres `Pelanggan n/5` di HUD.
 - Customer masuk, menunggu dengan bubble percakapan, lalu pergi setelah dilayani.
 - Panel transaksi dengan struk dua kolom dan tiga pilihan jawaban.
@@ -26,15 +29,17 @@ Commit stabil terakhir: `2a07895`
 1. Kesulitan soal bertingkat untuk 5 pelanggan.
 2. Rekor koin sesi di layar ringkasan.
 3. Animasi koin masuk ke HUD.
-4. Petunjuk singkat untuk pelanggan pertama.
+4. Petunjuk singkat untuk pelanggan pertama, termasuk arah ke belakang konter.
 5. Efek suara.
 6. Ikon item di struk.
-7. Varian customer dan interior final.
+7. Varian customer.
+8. Dekorasi interior tambahan, bayangan, dan animasi pintu.
 
 ## Masalah yang diketahui
 
 - Customer masih memakai sprite Catie dengan tint warna berbeda.
-- Bubble customer hanya muat sekitar tiga baris. Kalimat yang terlalu panjang akan bikin bubble tinggi.
+- Bubble customer sengaja diletakkan di kanan customer supaya tidak menutup konter. Kalau kalimatnya terlalu panjang, bubble bisa keluar dari tepi layar saat kamera sedang di batas.
+- Meja konter masih satu baris tile. Kalau nanti ingin konter lebih tebal, perlu tile dan collider baru.
 - Folder `build/` tidak masuk repository, jadi build harus dibuat sendiri atau diunduh dari Releases.
 - Project masih berada di folder OneDrive. Sinkronisasi sebaiknya dipause saat mengerjakan atau build.
 - Belum ada CI. Smoke test dijalankan manual sebelum push.

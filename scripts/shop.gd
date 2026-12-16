@@ -6,8 +6,8 @@ const CustomerScene = preload("res://scenes/customer.tscn")
 const OrderFactory = preload("res://scripts/order_factory.gd")
 
 const CUSTOMERS_PER_SESSION := 5
-const CUSTOMER_SPAWN := Vector2(276, 80)
-const CUSTOMER_SPOT := Vector2(188, 72)
+const CUSTOMER_SPAWN := Vector2(528, 224)
+const CUSTOMER_SPOT := Vector2(336, 160)
 const CUSTOMER_TINTS: Array[Color] = [
 	Color(1, 1, 1, 1),
 	Color(1, 0.88, 0.9, 1),
