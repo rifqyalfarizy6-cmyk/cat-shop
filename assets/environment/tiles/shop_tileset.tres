@@ -8,18 +8,29 @@
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p4b1c"]
 texture = ExtResource("1_tvbsk")
 0:0/0 = 0
+1:0/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ht6cy"]
 texture = ExtResource("2_j0i3c")
 0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x006q"]
 texture = ExtResource("3_xm84q")
 0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gfwr7"]
 texture = ExtResource("4_roe6m")
 0:0/0 = 0
+1:0/0 = 0
 
 [resource]
 sources/0 = SubResource("TileSetAtlasSource_p4b1c")
