@@ -2,7 +2,7 @@
 
 Game simulasi manajemen 2D top-down bertema toko kecil dengan karakter utama seekor kucing.
 
-Tahap saat ini mencakup fondasi project, toko placeholder, karakter Catie, animasi berjalan empat arah, pergerakan WASD, interaksi konter, dan transaksi numerasi pertama. Belum ada NPC customer, stok barang, maupun interior final.
+Tahap saat ini sudah punya alur bermain utuh: layar judul, sesi 5 pelanggan, transaksi numerasi dengan pesanan, ringkasan sesi, dan tombol Main Lagi. Stok barang dan interior final belum dikerjakan.
 
 ## Menjalankan project
 
@@ -20,6 +20,21 @@ Dari terminal (Windows PowerShell), di folder project:
 
 Jendela awal berukuran 1280x720, yaitu 4x dari resolusi dasar 320x180.
 
+## Build Windows
+
+Preset `Windows Desktop` tersimpan di `export_presets.cfg` dan menghasilkan satu file `.exe` dengan PCK tertanam.
+
+1. Pastikan export template Godot 4.8 sudah terpasang.
+2. Dari folder project, jalankan:
+
+```powershell
+& 'C:\Godot\Godot Engine\Godot_v4.8-stable_win64.exe' --headless --path . --export-release "Windows Desktop" build/CatShop.exe
+```
+
+3. Jalankan `build\CatShop.exe` langsung dari File Explorer.
+
+Folder `build/` diabaikan Git. Jangan commit file `.exe`; simpan salinannya di luar folder project untuk backup.
+
 ## Kontrol
 
 | Tombol | Aksi |
@@ -28,12 +43,22 @@ Jendela awal berukuran 1280x720, yaitu 4x dari resolusi dasar 320x180.
 | `A` | Bergerak ke kiri |
 | `S` | Bergerak ke bawah |
 | `D` | Bergerak ke kanan |
-| `E` | Layani pelanggan saat dekat konter |
+| `E` | Mulai permainan, layani pelanggan, atau main lagi |
 | `1` / `2` / `3` | Memilih jawaban pada panel transaksi |
 
 Tombol dapat digabung untuk bergerak diagonal. Karena animasi hanya memiliki empat arah, arah hadap mengikuti sumbu gerak yang dominan. Jika gerak diagonal sama besar, arah vertikal yang dipakai. Saat berhenti, animasi berhenti dan menampilkan frame idle pertama.
 
 Saat panel transaksi terbuka, Catie berhenti menerima input gerak sampai panel ditutup.
+
+## Alur permainan
+
+1. Layar judul tampil saat game dibuka. Tekan `E`, `Enter`, `Spasi`, atau klik tombol **MULAI**.
+2. Satu sesi berisi **5 pelanggan**. HUD kanan atas menampilkan `Pelanggan n/5`.
+3. Setiap pelanggan datang dengan pesanan, dilayani lewat panel transaksi, lalu pergi.
+4. Setelah pelanggan kelima pergi, layar **SESI SELESAI** menampilkan jumlah pelanggan dan koin yang didapat pada sesi itu.
+5. Tekan `E` atau klik **MAIN LAGI** untuk memulai sesi baru dari pelanggan pertama dengan koin kembali ke 0.
+
+Catie dibekukan saat layar judul dan ringkasan tampil agar gerakan tidak bocor ke balik overlay.
 
 ## Interaksi dan numerasi
 
@@ -61,14 +86,16 @@ Jumlah koin tampil sebagai ikon koin di kiri atas layar. Koin bertambah sebesar 
 
 ## Menyesuaikan soal numerasi
 
-Semua soal berada di `scripts/transaction_panel.gd`.
+Semua pembuatan soal berada di `scripts/order_factory.gd`, sehingga bubble customer dan struk memakai data yang sama.
 
 - `ITEMS` mengatur nama dan satuan barang.
-- `_build_multiplication()` mengatur jumlah barang dan harga satuan.
-- `_build_addition()` mengatur dua harga yang dijumlahkan.
-- `_build_change()` mengatur total belanja dan pilihan uang dibayar.
-- `_reward` menentukan koin yang didapat pemain.
-- Durasi pesan benar sebelum panel tertutup adalah `0.9` detik.
+- `_create_multiplication()` mengatur jumlah barang dan harga satuan.
+- `_create_addition()` mengatur dua harga yang dijumlahkan.
+- `_create_change()` mengatur total belanja dan pilihan uang dibayar.
+- `reward` pada setiap order menentukan koin yang didapat pemain.
+- `TOTAL_SPEECH` dan `CHANGE_SPEECH` mengatur variasi kalimat customer.
+- `CUSTOMERS_PER_SESSION` di `scripts/shop.gd` mengatur jumlah pelanggan per sesi.
+- Durasi pesan benar sebelum panel tertutup adalah `0.9` detik di `scripts/transaction_panel.gd`.
 
 Untuk menaikkan tingkat kesulitan, ubah rentang angka pada fungsi-fungsi tersebut. Soal diskon, laba, atau persentase sebaiknya ditambahkan sebagai jenis baru setelah alur dasar ini stabil.
 
@@ -90,8 +117,10 @@ Untuk menaikkan tingkat kesulitan, ubah rentang angka pada fungsi-fungsi tersebu
 UI memakai font pixel **Silkscreen** berukuran 8 piksel dengan antialiasing, hinting, dan subpixel positioning dimatikan. Tujuannya agar teks tetap tajam ketika viewport 320x180 diperbesar 4x ke 1280x720.
 
 - **Theme:** `assets/ui/theme/ui_theme.tres` mengatur font default, ukuran 8, serta warna teks judul, angka, dan teks redup.
-- **HUD:** ikon koin 8x8 dan prompt tombol `E`. HUD berada di `layer 20`, di atas panel, sehingga jumlah koin tetap terang saat transaksi.
+- **HUD:** ikon koin di kiri atas, progres `Pelanggan n/5` di kanan atas, dan prompt tombol `E`. HUD berada di `layer 20`, di atas panel, sehingga jumlah koin tetap terang saat transaksi.
 - **Panel transaksi:** title bar dengan avatar Catie, struk dua kolom, tiga tombol jawaban bertepi, dan kotak umpan balik yang berubah warna.
+- **Layar judul:** overlay `layer 40` dengan nama game, avatar, tombol MULAI, dan petunjuk tombol.
+- **Ringkasan:** overlay `layer 30` berisi jumlah pelanggan, koin sesi, dan tombol MAIN LAGI.
 - **Kedalaman visual:** bingkai 2 piksel, bayangan, garis pemisah, dan tombol dengan efek tekan. Semua sudut dibuat siku agar konsisten dengan pixel art.
 
 Jika mengganti font, pakai font pixel dan ukuran kelipatan 8 (8, 16, 24). Aktifkan pengaturan import dengan antialiasing nonaktif agar hasilnya tetap tajam. Jangan memakai ukuran pecahan seperti 7 atau 9 karena glyph akan kehilangan piksel.
@@ -101,8 +130,12 @@ Jika mengganti font, pakai font pixel dan ukuran kelipatan 8 (8, 16, 24). Aktifk
 ```text
 cat-shop/
 ├── project.godot
+├── export_presets.cfg                    # preset build Windows
 ├── icon.svg
 ├── readme.md
+├── build/                                # hasil export, diabaikan Git
+├── tests/
+│   └── smoke_test.tscn / smoke_test.gd   # uji alur sesi otomatis
 ├── assets/
 │   ├── characters/
 │   │   └── cat/
@@ -131,17 +164,25 @@ cat-shop/
 │       └── theme/
 │           └── ui_theme.tres              # font dan warna UI
 ├── scenes/
-│   ├── main.tscn                          # main scene + HUD + panel transaksi
-│   ├── shop.tscn                          # toko, karakter, area interaksi
+│   ├── main.tscn                          # main scene + alur judul/sesi/ringkasan
+│   ├── shop.tscn                          # toko, karakter, area interaksi, customer
 │   ├── cat.tscn                           # CharacterBody2D karakter
+│   ├── customer.tscn                      # customer placeholder + bubble pesanan
 │   └── ui/
-│       ├── hud.tscn                       # koin dan prompt interaksi
-│       └── transaction_panel.tscn         # panel soal numerasi
+│       ├── hud.tscn                       # koin, progres, dan prompt interaksi
+│       ├── transaction_panel.tscn         # panel soal numerasi
+│       ├── title_screen.tscn              # layar judul
+│       └── summary_screen.tscn            # ringkasan sesi
 └── scripts/
-	├── cat.gd                             # gerak, animasi, dan freeze
-	├── shop.gd                            # area interaksi, buka panel, koin
-	├── hud.gd                             # tampilan koin dan prompt
-	└── transaction_panel.gd               # soal, jawaban, umpan balik
+	├── main.gd                             # penghubung judul, sesi, ringkasan
+	├── cat.gd                              # gerak, animasi, dan freeze
+	├── customer.gd                         # jalan masuk, menunggu, pergi
+	├── order_factory.gd                    # sumber data soal dan kalimat
+	├── shop.gd                             # sesi 5 pelanggan dan interaksi
+	├── hud.gd                              # koin, progres, prompt
+	├── title_screen.gd                     # input layar judul
+	├── summary_screen.gd                   # input ringkasan dan Main Lagi
+	└── transaction_panel.gd                # jawaban, struk, umpan balik
 ```
 
 ## Karakter dan animasi

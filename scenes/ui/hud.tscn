@@ -83,6 +83,25 @@ size_flags_vertical = 4
 theme_type_variation = &"Accent"
 text = "0"
 
+[node name="ProgressPanel" type="PanelContainer" parent="Root"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -92.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = 20.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_coin")
+
+[node name="ProgressLabel" type="Label" parent="Root/ProgressPanel"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Pelanggan 1/5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="PromptCenter" type="CenterContainer" parent="Root"]
 anchor_top = 1.0
 anchor_right = 1.0

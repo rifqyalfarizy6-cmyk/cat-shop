@@ -31,6 +31,13 @@ func _wait_until(predicate: Callable, max_frames: int) -> bool:
 	return false
 
 
+func _press_interact() -> void:
+	var press := InputEventAction.new()
+	press.action = "interact"
+	press.pressed = true
+	Input.parse_input_event(press)
+
+
 func _run() -> void:
 	var main: Node = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
@@ -39,14 +46,32 @@ func _run() -> void:
 	var shop: Node = main.get_node("Shop")
 	var panel = main.get_node("TransactionPanel")
 	var hud = main.get_node("HUD")
+	var title = main.get_node("TitleScreen")
+	var summary = main.get_node("SummaryScreen")
 	var cat = shop.get_node("Cat")
 	var customers: Node = shop.get_node("Customers")
 
-	_check(shop._customer != null, "customer spawned")
-	_check(shop._order.has("summary"), "order created")
+	# Title screen gates the session.
+	_check(title.visible, "title screen visible at start")
+	_check(shop._customer == null, "no customer before start")
+	_check(not hud._progress_panel.visible, "progress hidden before start")
+	_check(not hud.visible, "hud hidden before start")
+	_check(cat._frozen, "cat frozen before start")
+
+	_press_interact()
+	await _wait_frames(5)
+
+	_check(not title.visible, "title hidden after start")
+	_check(hud.visible, "hud visible after start")
+	_check(shop._session_active, "session active after start")
+	_check(shop._customer != null, "first customer spawned")
+	_check(hud._progress_panel.visible, "progress visible in session")
+	_check(hud._progress_label.text == "Pelanggan 1/5", "progress shows 1/5")
+	_check(not cat._frozen, "cat unfrozen after start")
+	_check(shop._order.has("speech"), "order created")
 
 	var arrived := await _wait_until(func() -> bool: return shop._waiting, 600)
-	_check(arrived, "customer arrived")
+	_check(arrived, "first customer arrived")
 	_check(customers.get_child_count() == 1, "one customer on screen")
 	_check(shop._customer._bubble.visible, "order bubble visible")
 
@@ -55,10 +80,7 @@ func _run() -> void:
 	_check(shop._player_near, "player near counter")
 	_check(hud._prompt_panel.visible, "prompt shown while waiting")
 
-	var press := InputEventAction.new()
-	press.action = "interact"
-	press.pressed = true
-	Input.parse_input_event(press)
+	_press_interact()
 	await _wait_frames(5)
 
 	_check(panel.is_open(), "panel opened on E")
@@ -73,24 +95,60 @@ func _run() -> void:
 			labels_ok = false
 	_check(labels_ok, "answer labels show only coin values")
 
-	var expected_reward: int = panel._reward
 	var order_speech: String = shop._order["speech"]
 	var order_summary: String = shop._order["summary"]
 	_check(shop._customer._bubble_label.text == order_speech, "bubble matches order speech")
 	_check(order_speech.length() > order_summary.length(), "speech is conversational")
 
+	var expected_reward: int = panel._reward
 	panel._on_answer_pressed(panel._correct_index)
 	await get_tree().create_timer(1.2).timeout
 
 	_check(not panel.is_open(), "panel closed after correct answer")
 	_check(hud._coins == expected_reward, "coins added by reward")
 	_check(not cat._frozen, "cat unfrozen after transaction")
+	_check(shop._served_count == 1, "served count is 1")
 	_check(shop._customer._state == "leave", "customer leaves after transaction")
 
-	var next_customer := await _wait_until(
-		func() -> bool: return shop._customer != null and shop._customer._state == "enter",
+	var second_customer := await _wait_until(
+		func() -> bool: return shop._customer != null and shop._customer._state == "wait",
 		900
 	)
-	_check(next_customer, "next customer spawned")
-	_check(shop._served == false, "served flag reset for next customer")
-	_check(hud._coins == expected_reward, "coins unchanged while new customer walks in")
+	_check(second_customer, "second customer arrived")
+	_check(hud._progress_label.text == "Pelanggan 2/5", "progress shows 2/5")
+
+	# Serve the remaining customers quickly by simulating completed transactions.
+	for i in 3:
+		shop._on_transaction_completed(3)
+		var next_ready := await _wait_until(
+			func() -> bool: return shop._customer != null and shop._customer._state == "wait",
+			900
+		)
+		_check(next_ready, "customer %d arrived" % (i + 3))
+
+	shop._on_transaction_completed(3)
+	var summary_shown := await _wait_until(func() -> bool: return summary.visible, 900)
+	_check(summary_shown, "summary shown after fifth customer")
+	_check(summary._customers_value.text == "5", "summary shows five customers")
+
+	var expected_total: int = expected_reward + 12
+	_check(shop._served_count == 5, "served count is 5")
+	_check(hud._coins == expected_total, "hud coins match session total")
+	_check(summary._coins_value.text == str(expected_total), "summary shows session coins")
+	_check(cat._frozen, "cat frozen on summary")
+	_check(not hud._progress_panel.visible, "progress hidden on summary")
+
+	await _wait_frames(60)
+	_check(customers.get_child_count() == 0, "no customer spawns on summary")
+
+	_press_interact()
+	await _wait_frames(5)
+
+	_check(not summary.visible, "summary closed on replay")
+	_check(hud._coins == 0, "coins reset on replay")
+	_check(shop._session_active, "session restarted")
+	_check(shop._served_count == 0, "served count reset")
+	_check(shop._customer != null, "customer spawned after replay")
+	_check(hud._progress_panel.visible, "progress visible again")
+	_check(hud._progress_label.text == "Pelanggan 1/5", "progress reset to 1/5")
+	_check(not cat._frozen, "cat unfrozen after replay")
