@@ -2,12 +2,7 @@ extends CanvasLayer
 
 signal transaction_completed(amount: int)
 
-const ITEMS: Array[Dictionary] = [
-	{"name": "ikan", "unit": "ekor"},
-	{"name": "susu", "unit": "botol"},
-	{"name": "roti", "unit": "buah"},
-	{"name": "apel", "unit": "buah"},
-]
+const OrderFactory = preload("res://scripts/order_factory.gd")
 
 const COLOR_MUTED := Color(0.627451, 0.67451, 0.772549, 1)
 const COLOR_WRONG := Color(1, 0.85098, 0.619608, 1)
@@ -33,10 +28,10 @@ var _options: Array[int] = []
 var _answer: int = 0
 var _reward: int = 0
 var _total_label: String = "Total"
-var _rows: Array[Dictionary] = []
+var _rows: Array = []
 var _hint: String = ""
 var _steps: String = ""
-var _distractors: Array[int] = []
+var _distractors: Array = []
 
 
 func _ready() -> void:
@@ -49,12 +44,12 @@ func is_open() -> bool:
 	return _open
 
 
-func open() -> void:
+func open(order: Dictionary = {}) -> void:
 	_open = true
 	_solved = false
 	_attempts = 0
 	visible = true
-	_build_question()
+	_build_question(order)
 
 
 func close() -> void:
@@ -62,86 +57,28 @@ func close() -> void:
 	visible = false
 
 
-func _build_question() -> void:
+func _build_question(order: Dictionary) -> void:
 	_attempts = 0
 	_solved = false
 	for button in _answer_buttons:
 		button.disabled = false
 	_set_feedback("Pilih jawaban yang benar.", COLOR_MUTED, Color(0.0627451, 0.0862745, 0.141176, 1), Color(0.14902, 0.188235, 0.290196, 1))
 
-	match _rng.randi_range(0, 2):
-		0:
-			_build_multiplication()
-		1:
-			_build_addition()
-		_:
-			_build_change()
-
+	_apply_order(order if not order.is_empty() else OrderFactory.create(_rng))
 	_build_options()
 	_show_receipt()
 	for i in _answer_buttons.size():
 		_answer_buttons[i].text = "%d  %d koin" % [i + 1, _options[i]]
 
 
-func _build_multiplication() -> void:
-	var item: Dictionary = ITEMS[_rng.randi_range(0, ITEMS.size() - 1)]
-	var quantity := _rng.randi_range(2, 5)
-	var price := _rng.randi_range(2, 6)
-	_answer = quantity * price
-	_reward = _answer
-	_total_label = "Total"
-	_rows = [
-		{"label": String(item.name).capitalize(), "value": "%d %s" % [quantity, item.unit]},
-		{"label": "Harga per %s" % String(item.unit), "value": "%d koin" % price},
-	]
-	_hint = "Kalikan jumlah barang dengan harga satuannya."
-	var parts: Array[String] = []
-	for i in quantity:
-		parts.append(str(price))
-	_steps = "%d × %d = %s = %d koin" % [
-		quantity, price, " + ".join(PackedStringArray(parts)), _answer
-	]
-	_distractors = [quantity + price, _answer + quantity, _answer - 1, _answer + 1]
-
-
-func _build_addition() -> void:
-	var first_index := _rng.randi_range(0, ITEMS.size() - 1)
-	var second_index := (first_index + _rng.randi_range(1, ITEMS.size() - 1)) % ITEMS.size()
-	var first: Dictionary = ITEMS[first_index]
-	var second: Dictionary = ITEMS[second_index]
-	var first_price := _rng.randi_range(2, 9)
-	var second_price := _rng.randi_range(2, 9)
-	_answer = first_price + second_price
-	_reward = _answer
-	_total_label = "Total"
-	_rows = [
-		{"label": String(first.name).capitalize(), "value": "%d koin" % first_price},
-		{"label": String(second.name).capitalize(), "value": "%d koin" % second_price},
-	]
-	_hint = "Jumlahkan kedua harga barang."
-	_steps = "%d + %d = %d koin" % [first_price, second_price, _answer]
-	_distractors = [
-		first_price - second_price if first_price >= second_price else second_price - first_price,
-		_answer + 1, _answer - 1, _answer + 10,
-	]
-
-
-func _build_change() -> void:
-	var total := _rng.randi_range(8, 18)
-	var paid_options := [20, 25, 50]
-	var paid: int = paid_options[_rng.randi_range(0, paid_options.size() - 1)]
-	while paid == total * 2:
-		paid += 5
-	_answer = paid - total
-	_reward = total
-	_total_label = "Kembalian"
-	_rows = [
-		{"label": "Total belanja", "value": "%d koin" % total},
-		{"label": "Uang dibayar", "value": "%d koin" % paid},
-	]
-	_hint = "Kembalian = uang dibayar − total belanja."
-	_steps = "%d − %d = %d koin" % [paid, total, _answer]
-	_distractors = [total, paid, _answer + 1, _answer - 1]
+func _apply_order(order: Dictionary) -> void:
+	_answer = int(order["answer"])
+	_reward = int(order["reward"])
+	_total_label = String(order["total_label"])
+	_rows = Array(order["rows"])
+	_hint = String(order["hint"])
+	_steps = String(order["steps"])
+	_distractors = Array(order["distractors"])
 
 
 func _show_receipt() -> void:

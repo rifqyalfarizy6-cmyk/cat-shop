@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/customer.gd" id="1_customer"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/cat/catie_frames.tres" id="2_frames"]
+[ext_resource type="Theme" path="res://assets/ui/theme/ui_theme.tres" id="3_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bubble"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.0784314, 0.101961, 0.164706, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.94902, 0.811765, 0.478431, 1)
+shadow_color = Color(0, 0, 0, 0.501961)
+shadow_size = 2
+shadow_offset = Vector2(1, 1)
+
+[node name="Customer" type="Node2D"]
+script = ExtResource("1_customer")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"walk_left"
+
+[node name="BubbleAnchor" type="CenterContainer" parent="."]
+offset_left = -30.0
+offset_top = -36.0
+offset_right = 30.0
+offset_bottom = -18.0
+mouse_filter = 2
+
+[node name="Bubble" type="PanelContainer" parent="BubbleAnchor"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bubble")
+
+[node name="BubbleLabel" type="Label" parent="BubbleAnchor/Bubble"]
+layout_mode = 2
+theme = ExtResource("3_theme")
+theme_type_variation = &"Accent"
+text = "Pesanan"

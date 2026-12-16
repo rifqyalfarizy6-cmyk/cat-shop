@@ -43,6 +43,8 @@ tile_set = ExtResource("1_xfvoa")
 [node name="Cat" parent="." unique_id=522478825 instance=ExtResource("2_1l46r")]
 position = Vector2(152, 72)
 
+[node name="Customers" type="Node2D" parent="." unique_id=905518377]
+
 [node name="InteractionArea" type="Area2D" parent="." unique_id=1873926541]
 position = Vector2(152, 64)
 
