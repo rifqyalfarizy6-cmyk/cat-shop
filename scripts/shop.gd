@@ -6,6 +6,7 @@ const CustomerScene = preload("res://scenes/customer.tscn")
 const OrderFactory = preload("res://scripts/order_factory.gd")
 
 const CUSTOMERS_PER_SESSION := 5
+const CAT_START := Vector2(256, 176)
 const CUSTOMER_SPAWN := Vector2(256, 336)
 # Directly in front of the checkout (checkout spans x 208..304, y 55..106),
 # centered on it and just below its front edge so the customer stands at the till.
@@ -31,6 +32,7 @@ var _served: bool = false
 var _session_active: bool = false
 var _served_count: int = 0
 var _coins_earned: int = 0
+var _session_seq: int = 0
 
 
 func _ready() -> void:
@@ -58,13 +60,24 @@ func start_session() -> void:
 		return
 	_clear_customer()
 	_session_active = true
+	_session_seq += 1
 	_served_count = 0
 	_coins_earned = 0
 	_waiting = false
 	_served = false
+	_reset_cat()
 	_cat.set_frozen(false)
 	_hud.set_progress_visible(true)
 	_spawn_customer()
+
+
+func _reset_cat() -> void:
+	# On replay Catie must walk to the back of the counter again, so start her
+	# in front of it and drop any stale prompt state from the last session.
+	_player_near = false
+	_cat.position = CAT_START
+	_cat.reset_state()
+	_update_prompt()
 
 
 func _clear_customer() -> void:
@@ -117,8 +130,9 @@ func _on_customer_left() -> void:
 		_cat.set_frozen(true)
 		session_completed.emit(_coins_earned, _served_count)
 		return
+	var seq := _session_seq
 	await get_tree().create_timer(0.5).timeout
-	if is_inside_tree() and _session_active:
+	if is_inside_tree() and _session_active and seq == _session_seq:
 		_spawn_customer()
 
 
@@ -150,6 +164,8 @@ func _start_transaction() -> void:
 
 
 func _on_transaction_completed(amount: int) -> void:
+	if not _session_active:
+		return
 	_hud.add_coins(amount)
 	_coins_earned += amount
 	_served_count += 1

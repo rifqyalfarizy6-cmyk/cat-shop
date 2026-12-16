@@ -215,3 +215,6 @@ func _run() -> void:
 	_check(hud._progress_panel.visible, "progress visible again")
 	_check(hud._progress_label.text == "Pelanggan 1/5", "progress reset to 1/5")
 	_check(not cat._frozen, "cat unfrozen after replay")
+	_check(cat.global_position.distance_to(Vector2(256, 176)) < 0.5, "cat reset to start position on replay")
+	_check(cat._facing == "down", "cat faces down on replay")
+	_check(not shop._player_near, "player not near counter after replay")

@@ -22,6 +22,14 @@ func set_frozen(value: bool) -> void:
 		_show_idle()
 
 
+func reset_state() -> void:
+	# Put Catie back to her idle pose facing the customer aisle. Position is
+	# set by the shop because the starting point belongs to the layout.
+	_facing = "down"
+	velocity = Vector2.ZERO
+	_show_idle()
+
+
 func _physics_process(_delta: float) -> void:
 	if _frozen:
 		return
