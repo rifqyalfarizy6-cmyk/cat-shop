@@ -110,7 +110,7 @@ border_width_bottom = 1
 border_color = Color(0.788235, 0.717647, 0.611765, 1)
 
 [node name="TransactionPanel" type="CanvasLayer" groups=["transaction_panel"]]
-layer = 10
+layer = 25
 visible = false
 script = ExtResource("1_panel")
 

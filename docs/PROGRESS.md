@@ -15,7 +15,7 @@ Commit stabil terakhir: commit terbaru di `main` (lihat `git log -1`).
 - Mode tanpa akhir dengan tiga hati; setiap lima pelanggan level naik, memberi bonus koin, dan memulihkan satu hati jika belum penuh.
 - Maksimal lima customer hadir serentak. Satu mengantre di kasir, yang lain berjalan melihat rak dan memunculkan ikon hati sebelum bergabung ke antrean.
 - Panel transaksi dengan struk dua kolom dan tiga pilihan jawaban.
-- Soal perkalian, penjumlahan, dan kembalian, semuanya memakai data dari `order_factory.gd`.
+- Soal perkalian, penjumlahan, kembalian, dan promo diskon persentase, semuanya memakai data dari `order_factory.gd`.
 - Jawaban salah memberi petunjuk. Salah dua kali menampilkan langkah hitung.
 - Koin bertambah sebesar nilai belanja.
 - Ringkasan sesi dan tombol MAIN LAGI.
@@ -28,7 +28,7 @@ Commit stabil terakhir: commit terbaru di `main` (lihat `git log -1`).
 - Customer tidak lagi memakai sprite Catie. Tiga spesies customer dari folder `kebutuhan game/customer/` (anjing putih corak, kapibara, pinguin) dipotong per frame menjadi 16x16 di `assets/characters/customers/` dan dipilih acak untuk setiap pelanggan.
 - Panel transaksi memakai tema "konter toko": panel krem, header hijau, struk kertas terang, tombol kertas dengan aksen oranye, plus petunjuk "Tekan 1/2/3 atau klik".
 - MAIN LAGI mengembalikan Alfah ke depan konter `(256, 176)` dengan hadap bawah dan mereset status prompt, koin, dan bintang.
-- Tujuh jenis soal numerasi berulang dan tier angka yang naik setiap lima pelanggan sampai batas maksimum.
+- Delapan jenis soal numerasi berulang, termasuk hitung harga setelah promo diskon; tier angka naik setiap lima pelanggan sampai batas maksimum.
 - Bintang akurasi 1 sampai 3 per pelanggan tampil di HUD dan ringkasan bersama jumlah jawaban benar sekali coba.
 - Petunjuk singkat arah ke belakang kasir muncul di awal sesi dan hilang setelah transaksi pertama dimulai.
 - Layar judul menjelaskan mode tanpa akhir dan kondisi tiga hati.

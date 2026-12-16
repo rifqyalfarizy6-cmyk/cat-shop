@@ -2,7 +2,7 @@ extends RefCounted
 # Single source of truth for customer orders.
 # The same dictionary drives the customer bubble and the transaction receipt.
 #
-# Endless mode: orders cycle through seven numeracy skills. Every TIER_SIZE
+# Endless mode: orders cycle through eight numeracy skills. Every TIER_SIZE
 # (5) customers raises the numbers, up to MAX_TIER (4). Since skill slots and
 # tier boundaries have different lengths, a new tier can start mid-cycle.
 #   slot 0: penjumlahan dua barang
@@ -12,7 +12,8 @@ extends RefCounted
 #   slot 4: kembalian besar (uang 50, 75, 100, 125, 150)
 #   slot 5: perkalian + barang satuan (2 susu + 1 roti)
 #   slot 6: harga barang yang hilang (total - harga diketahui)
-# Tier is based on each five-customer level; skill slot cycles every seven orders.
+#   slot 7: harga setelah diskon persentase
+# Tier is based on each five-customer level; skill slot cycles every eight orders.
 
 const ITEMS: Array[Dictionary] = [
 	{"name": "ikan", "unit": "ekor"},
@@ -21,7 +22,7 @@ const ITEMS: Array[Dictionary] = [
 	{"name": "apel", "unit": "buah"},
 ]
 
-const SLOTS := 7
+const SLOTS := 8
 const TIER_SIZE := 5
 const MAX_TIER := 4
 
@@ -62,8 +63,10 @@ static func create(rng: RandomNumberGenerator, level: int = 0) -> Dictionary:
 		5:
 			var extra := mini(tier, 2)
 			return _create_mul_add(rng, 2 + extra, 3 + extra, 2 + tier, 4 + tier)
-		_:
+		6:
 			return _create_missing(rng, 3 + 2 * tier, 7 + 2 * tier, 2 + 2 * tier, 6 + 2 * tier)
+		_:
+			return _create_discount(rng, 2 + tier, 6 + 2 * tier)
 
 
 static func _pick(rng: RandomNumberGenerator, options: Array[String]) -> String:
@@ -233,4 +236,29 @@ static func _create_change(rng: RandomNumberGenerator, min_total: int, max_total
 		"hint": "Kembalian = uang dibayar − total belanja.",
 		"steps": "%d − %d = %d koin" % [paid, total, answer],
 		"distractors": [total, paid, answer + 1, answer - 1],
+	}
+
+
+static func _create_discount(rng: RandomNumberGenerator, min_factor: int, max_factor: int) -> Dictionary:
+	# A multiple of 20 keeps 10%, 20%, and 25% discounts in whole coins.
+	var original_price := rng.randi_range(min_factor, max_factor) * 20
+	var percentages: Array[int] = [10, 20, 25]
+	var percentage: int = percentages[rng.randi_range(0, percentages.size() - 1)]
+	var discount := floori(float(original_price * percentage) / 100.0)
+	var final_price := original_price - discount
+	return {
+		"type": "discount",
+		"summary": "%d%% diskon" % percentage,
+		"speech": "Harga barang %d koin, sedang diskon %d%%. Berapa harga setelah diskon?" % [original_price, percentage],
+		"rows": [
+			{"label": "Harga awal", "value": "%d koin" % original_price},
+			{"label": "Promo diskon", "value": "%d%%" % percentage},
+			{"label": "Potongan harga", "value": "%d koin" % discount},
+		],
+		"total_label": "Harga setelah diskon",
+		"answer": final_price,
+		"reward": original_price,
+		"hint": "Hitung besar potongan dari persentase, lalu kurangi harga awal.",
+		"steps": "%d × %d%% = %d; %d − %d = %d koin" % [original_price, percentage, discount, original_price, discount, final_price],
+		"distractors": [discount, original_price, final_price + 1, final_price - 1],
 	}

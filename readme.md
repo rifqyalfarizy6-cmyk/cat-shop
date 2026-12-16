@@ -18,7 +18,7 @@ Yang sudah bisa dipakai:
 - Lima rak roti mengisi sisi belakang dan delapan gondola minuman mengisi tengah serta sisi toko. Tanaman pot, troli belanja, dan keranjang promo tersebar di area samping dan bawah tanpa menutup jalur masuk tengah.
 - Meja kasir checkout (_monitor, scanner, keranjang roti). Customer berdiri tepat di sisi depannya; Alfah harus berjalan ke sisi belakang dulu sebelum bisa melayani. Rak, gondola, dan kulkasnya memakai aset baru dari `ASSET interior.png` yang sudah dipotong dan dikecilkan di `assets/environment/props/`.
 - Mode tanpa akhir: pelanggan terus datang sampai tiga hati habis. Setiap lima pelanggan, level naik dan rentang angka soal meningkat.
-- Tujuh jenis soal numerasi berulang; tingkat angka naik tiap lima pelanggan sampai tier maksimum.
+- Delapan jenis soal numerasi berulang, termasuk promo diskon persentase; tingkat angka naik tiap lima pelanggan sampai tier maksimum.
 - Panel transaksi berisi struk dua kolom dan tiga pilihan jawaban.
 - Jawaban salah memberi petunjuk. Salah dua kali menampilkan langkah hitungnya.
 - Koin bertambah setelah jawaban benar.
@@ -99,7 +99,7 @@ Sesi berlangsung tanpa batas sampai pemain kehilangan seluruh tiga hati. Setiap 
 
 Semua pembuatan soal ada di `scripts/order_factory.gd`. File ini mengembalikan satu dictionary berisi baris struk, jawaban, hadiah koin, petunjuk, langkah hitung, dan kalimat yang diucapkan customer. Panel transaksi dan bubble customer sama-sama memakai data ini, jadi isinya tidak mungkin beda.
 
-`OrderFactory.create(rng, level)` memilih satu dari tujuh jenis soal menurut urutan pelanggan. Variasi jenis berulang setiap tujuh pesanan; rentang angka naik setiap lima pelanggan sampai tier maksimum. Karena siklus jenis soal dan tier memakai jumlah berbeda, tier baru dapat dimulai di tengah siklus jenis soal.
+`OrderFactory.create(rng, level)` memilih satu dari delapan jenis soal menurut urutan pelanggan. Variasi jenis berulang setiap delapan pesanan; rentang angka naik setiap lima pelanggan sampai tier maksimum. Karena siklus jenis soal dan tier memakai jumlah berbeda, tier baru dapat dimulai di tengah siklus jenis soal.
 
 Bintang akurasi dihitung di `scripts/shop.gd`: 3 bintang untuk 1 percobaan, 2 bintang untuk 2 percobaan, 1 bintang untuk lebih dari itu. Total bintang tidak memiliki batas sesi karena mode berlangsung tanpa akhir.
 
@@ -149,7 +149,7 @@ cat-shop/
 	└── summary_screen.gd
 ```
 
-Urutan layer UI dari bawah ke atas: panel transaksi (10), HUD (20), ringkasan (30), layar judul (40). Koin tetap kelihatan saat panel terbuka karena HUD ada di atas panel, sementara prompt interaksi disembunyikan selama transaksi.
+Urutan layer UI dari bawah ke atas: HUD (20), panel transaksi (25), ringkasan (30), layar judul (40). Panel transaksi menutupi HUD saat kasir aktif, sedangkan ringkasan dan layar judul tetap tampil di atasnya.
 
 ## Untuk teman yang mau bantu
 

@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/environment/props/plant_potted.png" id="11_plant"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/shopping_cart.png" id="12_cart"]
 [ext_resource type="Texture2D" path="res://assets/environment/props/promo_basket.png" id="13_promo"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/entrance_mat.png" id="14_entrance_mat"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_interact"]
 size = Vector2(96, 40)
@@ -67,12 +68,16 @@ tile_map_data = PackedByteArray("AAAAAAAAAQAEAAAAAAABAAAAAQAAAAAAAAACAAAAAQAAAAA
 tile_set = ExtResource("1_xfvoa")
 
 [node name="Props" type="TileMapLayer" parent="." unique_id=787595067]
-tile_map_data = PackedByteArray("AAAdAAEABQAFAAAAAAABABEABQAFAAAAAAAdABEABQAFAAAAAAAPABIAAwABAAAAAAAQABIAAwAAAAAAAAAPABMABAAAAAAAAAAQABMABAABAAAAAAAPAAAABQAGAAAAAAAbAAAABQAHAAAAAAA=")
+tile_map_data = PackedByteArray("AAAdAAEABQAFAAAAAAABABEABQAFAAAAAAAdABEABQAFAAAAAAAPABMABAAAAAAAAAAQABMABAABAAAAAAAPAAAABQAGAAAAAAAbAAAABQAHAAAAAAA=")
 tile_set = ExtResource("1_xfvoa")
 
 [node name="Rug" type="Sprite2D" parent="." unique_id=1392477858]
 position = Vector2(256, 142)
 texture = ExtResource("4_rug")
+
+[node name="EntranceMat" type="Sprite2D" parent="."]
+position = Vector2(256, 296)
+texture = ExtResource("14_entrance_mat")
 
 [node name="ShelfBread" type="Sprite2D" parent="." unique_id=1321166433]
 position = Vector2(56, 44)

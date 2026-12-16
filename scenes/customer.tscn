@@ -20,8 +20,16 @@ shadow_color = Color(0, 0, 0, 0.501961)
 shadow_size = 2
 shadow_offset = Vector2(1, 1)
 
-[node name="Customer" type="Node2D"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_customer"]
+radius = 8.0
+
+[node name="Customer" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 0
 script = ExtResource("1_customer")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_customer")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = ExtResource("2_frames")

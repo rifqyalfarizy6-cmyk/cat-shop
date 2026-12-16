@@ -38,7 +38,7 @@ func _wait_until(predicate: Callable, timeout_ms: int = 10000) -> bool:
 func _run() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 12345
-	var expected_types := ["add", "multiply", "change", "add3", "change", "mul_add", "missing"]
+	var expected_types := ["add", "multiply", "change", "add3", "change", "mul_add", "missing", "discount"]
 	var orders_valid := true
 	for level in 700:
 		var order: Dictionary = OrderFactory.create(rng, level)
