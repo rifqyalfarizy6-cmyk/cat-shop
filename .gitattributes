@@ -5,3 +5,6 @@
 *.otf binary
 *.exe binary
 *.pck binary
+
+# File teks disimpan dengan LF supaya checkout Windows dan Linux sama.
+* text=auto eol=lf
