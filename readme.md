@@ -1,241 +1,214 @@
 # Cat Shop
 
-Game simulasi manajemen 2D top-down bertema toko kecil dengan karakter utama seekor kucing.
+Cat Shop adalah game 2D top-down sederhana tentang seekor kucing yang menjaga toko. Pemain melayani pelanggan, menghitung total belanja atau uang kembalian, lalu mengumpulkan koin. Saya membuat game ini untuk lomba numerasi SMK, jadi soal matematikanya sengaja saya tempel ke proses jual beli, bukan kuis terpisah.
 
-Tahap saat ini sudah punya alur bermain utuh: layar judul, sesi 5 pelanggan, transaksi numerasi dengan pesanan, ringkasan sesi, dan tombol Main Lagi. Stok barang dan interior final belum dikerjakan.
+Semua aset di sini masih placeholder. Alur mainnya sudah jalan dari judul sampai main lagi, tapi bagian visual dan isi masih akan terus dirapikan.
+
+README ini saya tulis sambil jalan, jadi kalau ada bagian yang kurang jelas atau sudah tidak sesuai, langsung bilang saja.
+
+## Status terakhir
+
+Update 16 Desember 2026, commit `2a07895`.
+
+Yang sudah bisa dipakai:
+
+- Layar judul dengan tombol MULAI.
+- Sesi berisi 5 pelanggan. Customer datang, menunggu di konter, lalu pergi setelah dilayani.
+- Bubble percakapan customer yang menyebut pesanannya, misalnya "Ini 3 ekor ikan. Totalnya berapa ya?".
+- Panel transaksi berisi struk dua kolom dan tiga pilihan jawaban.
+- Tiga jenis soal: perkalian, penjumlahan, dan kembalian.
+- Jawaban salah memberi petunjuk. Salah dua kali menampilkan langkah hitungnya.
+- Koin bertambah setelah jawaban benar.
+- Ringkasan sesi dan tombol MAIN LAGI.
+- Build Windows sudah pernah dibuat dan dijalankan di luar Godot.
+
+Yang belum:
+
+- Suara. Belum ada bell pintu, suara benar/salah, atau musik.
+- Ikon item di struk. Sekarang barang masih berupa teks.
+- Varian customer asli. Untuk sementara customer hanya Catie dengan warna berbeda.
+- Interior final, stok barang, dan antrean pelanggan. Ini sengaja belum disentuh supaya alur inti tetap stabil.
+
+Build terakhir ada di `build/CatShop.exe`. Folder `build/` tidak masuk Git, jadi kalau kamu clone repo ini, kamu perlu build sendiri.
 
 ## Menjalankan project
 
-Prasyarat: **Godot 4.8** (GL Compatibility).
+Butuh Godot 4.8 versi standar (bukan Mono) dengan renderer GL Compatibility.
 
 1. Buka `project.godot` di Godot.
-2. Tunggu import selesai, lalu tekan **F5**.
-3. Main scene yang dijalankan adalah `scenes/main.tscn`.
+2. Tunggu proses import selesai.
+3. Tekan F5.
 
-Dari terminal (Windows PowerShell), di folder project:
+Kalau lewat terminal, dari folder project:
 
 ```powershell
 & 'C:\Godot\Godot Engine\Godot_v4.8-stable_win64.exe' --path .
 ```
 
-Jendela awal berukuran 1280x720, yaitu 4x dari resolusi dasar 320x180.
+Jendela awalnya 1280x720. Itu 4x dari resolusi dasar 320x180, jadi pixel art tetap tajam.
 
 ## Build Windows
 
-Preset `Windows Desktop` tersimpan di `export_presets.cfg` dan menghasilkan satu file `.exe` dengan PCK tertanam.
+Preset export sudah ada di `export_presets.cfg`. Namanya `Windows Desktop`, dan hasilnya satu `.exe` dengan PCK tertanam.
 
-1. Pastikan export template Godot 4.8 sudah terpasang.
-2. Dari folder project, jalankan:
+Pastikan export template Godot 4.8 sudah terpasang, lalu jalankan:
 
 ```powershell
 & 'C:\Godot\Godot Engine\Godot_v4.8-stable_win64.exe' --headless --path . --export-release "Windows Desktop" build/CatShop.exe
 ```
 
-3. Jalankan `build\CatShop.exe` langsung dari File Explorer.
+Setelah selesai, jalankan `build\CatShop.exe` langsung dari File Explorer. Kalau muncul peringatan SmartScreen, klik More info lalu Run anyway. Itu normal untuk exe baru tanpa tanda tangan digital.
 
-Folder `build/` diabaikan Git. Jangan commit file `.exe`; simpan salinannya di luar folder project untuk backup.
+Folder `build/` ada di `.gitignore`. Jangan commit file exe, simpan salinannya di luar folder project kalau perlu backup.
 
 ## Kontrol
 
-| Tombol | Aksi |
+| Tombol | Fungsi |
 | --- | --- |
-| `W` | Bergerak ke atas |
-| `A` | Bergerak ke kiri |
-| `S` | Bergerak ke bawah |
-| `D` | Bergerak ke kanan |
-| `E` | Mulai permainan, layani pelanggan, atau main lagi |
-| `1` / `2` / `3` | Memilih jawaban pada panel transaksi |
+| `W` `A` `S` `D` | Bergerak |
+| `E` | Mulai, layani pelanggan, atau main lagi |
+| `1` `2` `3` | Pintasan memilih jawaban |
+| Klik | Memilih tombol jawaban atau MULAI |
 
-Tombol dapat digabung untuk bergerak diagonal. Karena animasi hanya memiliki empat arah, arah hadap mengikuti sumbu gerak yang dominan. Jika gerak diagonal sama besar, arah vertikal yang dipakai. Saat berhenti, animasi berhenti dan menampilkan frame idle pertama.
+Gerak diagonal bisa, tapi karena animasinya cuma empat arah, arah hadap mengikuti sumbu yang paling dominan. Kalau diagonalnya pas sama besar, arah vertikal yang dipakai.
 
-Saat panel transaksi terbuka, Catie berhenti menerima input gerak sampai panel ditutup.
+Catie dibekukan saat panel transaksi, layar judul, atau ringkasan terbuka. Ini supaya input gerak tidak nyangkut ke balik UI.
 
-## Alur permainan
+## Alur main
 
-1. Layar judul tampil saat game dibuka. Tekan `E`, `Enter`, `Spasi`, atau klik tombol **MULAI**.
-2. Satu sesi berisi **5 pelanggan**. HUD kanan atas menampilkan `Pelanggan n/5`.
-3. Setiap pelanggan datang dengan pesanan, dilayani lewat panel transaksi, lalu pergi.
-4. Setelah pelanggan kelima pergi, layar **SESI SELESAI** menampilkan jumlah pelanggan dan koin yang didapat pada sesi itu.
-5. Tekan `E` atau klik **MAIN LAGI** untuk memulai sesi baru dari pelanggan pertama dengan koin kembali ke 0.
+1. Game dibuka, layar judul muncul. Tekan `E`, `Enter`, `Spasi`, atau klik MULAI.
+2. Customer pertama masuk dari kanan dan berhenti di dekat konter.
+3. Dekati konter. Prompt `E - LAYANI` muncul kalau ada customer yang menunggu.
+4. Tekan `E`. Panel transaksi terbuka dan menampilkan pesanan customer tersebut.
+5. Pilih satu dari tiga jawaban. Bisa pakai tombol angka atau klik.
+6. Jawaban benar: struk menampilkan hasil, kotak umpan balik jadi hijau, koin masuk, lalu panel tertutup.
+7. Customer pergi dan customer berikutnya masuk.
+8. Setelah pelanggan kelima, layar SESI SELESAI muncul. Isinya jumlah pelanggan dan total koin sesi itu.
+9. Tekan `E` atau klik MAIN LAGI. Koin kembali 0 dan sesi baru dimulai.
 
-Catie dibekukan saat layar judul dan ringkasan tampil agar gerakan tidak bocor ke balik overlay.
+Satu sesi selalu 5 pelanggan. Jumlahnya diatur di `CUSTOMERS_PER_SESSION` pada `scripts/shop.gd`.
 
-## Interaksi dan numerasi
+## Soal dan angka
 
-Alur transaksi saat ini:
+Semua pembuatan soal ada di `scripts/order_factory.gd`. File ini mengembalikan satu dictionary berisi baris struk, jawaban, hadiah koin, petunjuk, langkah hitung, dan kalimat yang diucapkan customer. Panel transaksi dan bubble customer sama-sama memakai data ini, jadi isinya tidak mungkin beda.
 
-1. Customer masuk, berjalan ke konter, lalu menunggu dengan bubble percakapan berisi pesanannya, misalnya "Ini 3 ekor ikan. Totalnya berapa ya?".
-2. Catie mendekati area konter. Prompt `E - Layani` hanya muncul saat ada customer yang menunggu.
-3. Tekan `E` untuk membuka panel pesanan customer tersebut.
-4. Panel menampilkan struk pesanan: baris barang dan harga, lalu baris `Total` atau `Kembalian` dengan tanda `?`.
-5. Tiga tombol jawaban berisi nilai koin. Tombol bisa diklik, dan tombol `1` / `2` / `3` tetap berfungsi sebagai pintasan.
-6. Jawaban salah mengubah kotak umpan balik menjadi kuning dan menampilkan petunjuk. Percobaan tidak dibatasi.
-7. Jawaban salah kedua menampilkan langkah perhitungan lengkap.
-8. Jawaban benar mengungkap jawaban pada struk, mengubah kotak menjadi hijau, menambah koin, lalu menutup panel.
-9. Catie bisa bergerak lagi, customer pergi, dan customer berikutnya masuk.
+Tiga fungsi utamanya:
 
-Jenis soal yang dipakai:
+- `_create_multiplication()` untuk perkalian. Jumlah barang 2 sampai 5, harga satuan 2 sampai 6 koin.
+- `_create_addition()` untuk penjumlahan dua barang. Harga masing-masing 2 sampai 9 koin.
+- `_create_change()` untuk kembalian. Total belanja 8 sampai 18 koin, uang dibayar 20, 25, atau 50 koin.
 
-| Jenis | Contoh |
-| --- | --- |
-| Perkalian | `3 ekor ikan × 4 koin`, total `12 koin` |
-| Penjumlahan | `Apel 7 koin` + `Susu 4 koin`, total `11 koin` |
-| Pengurangan (kembalian) | `Total 12 koin`, dibayar `20 koin`, kembalian `8 koin` |
+Hadiah koin selalu sebesar nilai belanja, bukan nilai kembalian. Untuk soal kembalian, `reward` sengaja diisi total belanja.
 
-Jumlah koin tampil sebagai ikon koin di kiri atas layar. Koin bertambah sebesar nilai belanja, bukan nilai kembalian. Semua soal dibangkitkan ulang secara acak setiap transaksi, sehingga setiap percobaan terasa berbeda.
+Kalau mau soal lebih sulit, ubah rentang angka di fungsi-fungsi itu. Kalau mau menambah jenis soal baru, buat fungsi baru lalu panggil dari `create()`. Panel transaksi tidak perlu diubah karena dia hanya menerima data jadi.
 
-## Menyesuaikan soal numerasi
+Variasi kalimat customer ada di `TOTAL_SPEECH` dan `CHANGE_SPEECH`. Silakan tambah kalau menurutmu perlu, tapi jangan terlalu banyak sampai bubble penuh. Saat ini bubble muat sekitar tiga baris.
 
-Semua pembuatan soal berada di `scripts/order_factory.gd`, sehingga bubble customer dan struk memakai data yang sama.
-
-- `ITEMS` mengatur nama dan satuan barang.
-- `_create_multiplication()` mengatur jumlah barang dan harga satuan.
-- `_create_addition()` mengatur dua harga yang dijumlahkan.
-- `_create_change()` mengatur total belanja dan pilihan uang dibayar.
-- `reward` pada setiap order menentukan koin yang didapat pemain.
-- `TOTAL_SPEECH` dan `CHANGE_SPEECH` mengatur variasi kalimat customer.
-- `CUSTOMERS_PER_SESSION` di `scripts/shop.gd` mengatur jumlah pelanggan per sesi.
-- Durasi pesan benar sebelum panel tertutup adalah `0.9` detik di `scripts/transaction_panel.gd`.
-
-Untuk menaikkan tingkat kesulitan, ubah rentang angka pada fungsi-fungsi tersebut. Soal diskon, laba, atau persentase sebaiknya ditambahkan sebagai jenis baru setelah alur dasar ini stabil.
-
-## Pengaturan pixel art
-
-| Pengaturan | Nilai |
-| --- | --- |
-| Resolusi dasar / viewport | 320x180 |
-| Jendela awal | 1280x720 |
-| Stretch mode | `viewport` |
-| Stretch aspect | `keep` |
-| Stretch scale mode | `integer` |
-| Default texture filter | `Nearest` |
-| Snap 2D transform & vertex ke pixel | Aktif |
-| Ukuran tile dasar | 16x16 piksel |
-
-## Tampilan antarmuka (UI)
-
-UI memakai font pixel **Silkscreen** berukuran 8 piksel dengan antialiasing, hinting, dan subpixel positioning dimatikan. Tujuannya agar teks tetap tajam ketika viewport 320x180 diperbesar 4x ke 1280x720.
-
-- **Theme:** `assets/ui/theme/ui_theme.tres` mengatur font default, ukuran 8, serta warna teks judul, angka, dan teks redup.
-- **HUD:** ikon koin di kiri atas, progres `Pelanggan n/5` di kanan atas, dan prompt tombol `E`. HUD berada di `layer 20`, di atas panel, sehingga jumlah koin tetap terang saat transaksi.
-- **Panel transaksi:** title bar dengan avatar Catie, struk dua kolom, tiga tombol jawaban bertepi, dan kotak umpan balik yang berubah warna.
-- **Layar judul:** overlay `layer 40` dengan nama game, avatar, tombol MULAI, dan petunjuk tombol.
-- **Ringkasan:** overlay `layer 30` berisi jumlah pelanggan, koin sesi, dan tombol MAIN LAGI.
-- **Kedalaman visual:** bingkai 2 piksel, bayangan, garis pemisah, dan tombol dengan efek tekan. Semua sudut dibuat siku agar konsisten dengan pixel art.
-
-Jika mengganti font, pakai font pixel dan ukuran kelipatan 8 (8, 16, 24). Aktifkan pengaturan import dengan antialiasing nonaktif agar hasilnya tetap tajam. Jangan memakai ukuran pecahan seperti 7 atau 9 karena glyph akan kehilangan piksel.
+Jeda sebelum panel tertutup setelah jawaban benar ada di `scripts/transaction_panel.gd`, nilainya `0.9` detik.
 
 ## Struktur folder
 
 ```text
 cat-shop/
 ├── project.godot
-├── export_presets.cfg                    # preset build Windows
+├── export_presets.cfg
 ├── icon.svg
 ├── readme.md
-├── build/                                # hasil export, diabaikan Git
+├── build/                         # hasil export, tidak masuk Git
 ├── tests/
-│   └── smoke_test.tscn / smoke_test.gd   # uji alur sesi otomatis
+│   └── smoke_test.tscn/.gd        # uji alur sesi otomatis
 ├── assets/
-│   ├── characters/
-│   │   └── cat/
-│   │       ├── Catie.jpg                  # spritesheet sumber 1024x1024
-│   │       ├── cat_placeholder.png        # placeholder lama, tidak dipakai
-│   │       ├── catie_frames.tres          # SpriteFrames: 4 animasi x 4 frame
-│   │       └── frames/
-│   │           ├── catie_down_0.png ... catie_down_3.png
-│   │           ├── catie_left_0.png ... catie_left_3.png
-│   │           ├── catie_up_0.png ... catie_up_3.png
-│   │           └── catie_right_0.png ... catie_right_3.png
-│   ├── environment/
-│   │   └── tiles/
-│   │       ├── floor_placeholder.png
-│   │       ├── wall_placeholder.png
-│   │       ├── counter_placeholder.png
-│   │       ├── mat_placeholder.png
-│   │       └── shop_tileset.tres
-│   ├── items/                             # disiapkan untuk nanti
-│   └── ui/
-│       ├── coin.png                       # ikon koin HUD 8x8
-│       ├── fonts/
-│       │   ├── Silkscreen-Regular.ttf
-│       │   ├── Silkscreen-Bold.ttf
-│       │   └── OFL.txt
-│       └── theme/
-│           └── ui_theme.tres              # font dan warna UI
+│   ├── characters/cat/            # frame Catie 16x16 + SpriteFrames
+│   ├── environment/tiles/         # tile lantai, dinding, konter, mat
+│   ├── items/                     # kosong, disiapkan untuk ikon item
+│   └── ui/                        # font, ikon koin, theme
 ├── scenes/
-│   ├── main.tscn                          # main scene + alur judul/sesi/ringkasan
-│   ├── shop.tscn                          # toko, karakter, area interaksi, customer
-│   ├── cat.tscn                           # CharacterBody2D karakter
-│   ├── customer.tscn                      # customer placeholder + bubble pesanan
+│   ├── main.tscn                  # penyusun semua layer
+│   ├── shop.tscn                  # toko, Catie, customer, area interaksi
+│   ├── cat.tscn
+│   ├── customer.tscn
 │   └── ui/
-│       ├── hud.tscn                       # koin, progres, dan prompt interaksi
-│       ├── transaction_panel.tscn         # panel soal numerasi
-│       ├── title_screen.tscn              # layar judul
-│       └── summary_screen.tscn            # ringkasan sesi
+│       ├── hud.tscn
+│       ├── transaction_panel.tscn
+│       ├── title_screen.tscn
+│       └── summary_screen.tscn
 └── scripts/
-	├── main.gd                             # penghubung judul, sesi, ringkasan
-	├── cat.gd                              # gerak, animasi, dan freeze
-	├── customer.gd                         # jalan masuk, menunggu, pergi
-	├── order_factory.gd                    # sumber data soal dan kalimat
-	├── shop.gd                             # sesi 5 pelanggan dan interaksi
-	├── hud.gd                              # koin, progres, prompt
-	├── title_screen.gd                     # input layar judul
-	├── summary_screen.gd                   # input ringkasan dan Main Lagi
-	└── transaction_panel.gd                # jawaban, struk, umpan balik
+    ├── main.gd                    # penghubung judul, sesi, ringkasan
+    ├── shop.gd                    # sesi 5 pelanggan dan interaksi
+    ├── cat.gd                     # gerak, animasi, freeze
+    ├── customer.gd                # masuk, menunggu, pergi
+    ├── order_factory.gd           # sumber data soal dan kalimat
+    ├── hud.gd
+    ├── transaction_panel.gd
+    ├── title_screen.gd
+    └── summary_screen.gd
 ```
 
-## Karakter dan animasi
+Urutan layer UI dari bawah ke atas: panel transaksi (10), HUD (20), ringkasan (30), layar judul (40). Koin tetap kelihatan saat panel terbuka karena HUD ada di atas panel, sementara prompt interaksi disembunyikan selama transaksi.
 
-File sumber `Catie.jpg` berisi grid 4x4. Gambar tersebut merupakan artwork 16x16 piksel yang diperbesar 16x, sehingga setiap frame berukuran 256x256 pada JPG. Latar abu-abu RGB `(99, 99, 99)` dijadikan transparan saat diekstrak.
+## Untuk teman yang mau bantu
 
-Urutan baris pada spritesheet:
+Bagian ini saya tulis khusus buat kamu yang baru masuk. Tidak perlu baca seluruh README, cukup bagian ini dan bagian "Soal dan angka" kalau mau mengubah isi.
 
-| Baris | Arah | Animasi |
-| --- | --- | --- |
-| 1 | Bawah | `walk_down` |
-| 2 | Kiri | `walk_left` |
-| 3 | Atas | `walk_up` |
-| 4 | Kanan | `walk_right` |
+### Yang paling aman dikerjakan
 
-Setiap animasi berisi 4 frame 16x16, berjalan pada 8 FPS dan looping. Animasi idle menggunakan frame pertama dari arah terakhir.
+1. **Aset gambar.** Ikon item 16x16 untuk ikan, susu, roti, dan apel. Varian customer (warna atau aksesori berbeda). Tile interior kalau mau toko terlihat lebih hidup.
+2. **Isi soal dan kalimat.** Tambah variasi kalimat customer, atau tambah jenis soal baru di `order_factory.gd`.
+3. **Testing.** Mainkan build, catat bug atau bagian yang membingungkan, kirim screenshot.
+4. **Suara**, kalau kamu punya aset dengan lisensi jelas. Bell pintu, suara benar, suara salah, dan koin.
 
-- Kecepatan gerak awal: **60 piksel/detik** (dapat diubah lewat properti `Move Speed` pada node `Cat`).
-- Karakter memakai `CharacterBody2D` dengan collision box kecil di bagian bawah tubuh.
-- Collider toko mencegah karakter menembus dinding dan konter.
+### Aturan biar tidak bentrok
 
-## Mengganti asset
+- Jangan edit `main.tscn`, `shop.tscn`, `hud.tscn`, `main.gd`, atau `shop.gd` tanpa bilang dulu. File-file ini paling sering berubah dan paling gampang bikin konflik.
+- Buat branch sendiri, misalnya `seni/ikon-item` atau `soal/paket-2`. Jangan commit langsung ke `main`.
+- Sebelum push, buka project di Godot dan tekan F5. Minimal cek game masih bisa dibuka dan satu transaksi jalan.
+- Sertakan screenshot atau catatan singkat di Pull Request. Tulis apa yang berubah dan apa yang sudah dites.
 
-- **Frame karakter:** ganti file di `assets/characters/cat/frames/` dengan PNG 16x16 bernama sama, atau ubah `catie_frames.tres` melalui panel SpriteFrames di Godot.
-- **Tile toko:** ganti empat PNG 16x16 di `assets/environment/tiles/`. Source ID pada `shop_tileset.tres`: `0` floor, `1` wall, `2` counter, `3` mat.
-- **Kecepatan karakter:** pilih node `Cat` di `scenes/cat.tscn`, lalu ubah nilai `Move Speed` pada Inspector.
-- **Font dan tema UI:** ubah `assets/ui/theme/ui_theme.tres` untuk warna dan ukuran, atau ganti TTF di `assets/ui/fonts/`. Font harus tetap diimpor tanpa antialiasing.
-- **Ikon koin:** ganti `assets/ui/coin.png` dengan PNG 8x8.
+Kalau mengubah script, jalankan smoke test dulu:
 
-## Menjaga project tetap stabil
-
-1. **Gunakan version control.** Jalankan Git sejak awal dan commit setiap kali satu fitur sudah lolos uji. Ini membuat perubahan besar selalu bisa dikembalikan.
-2. **Hindari edit bersamaan.** Saat meminta agent mengubah file, jangan edit file yang sama dari Godot. Simpan pekerjaan atau tutup scene terkait terlebih dahulu.
-3. **Awasi OneDrive.** Project ini berada di folder OneDrive. Pause sinkronisasi selama sesi pengembangan agar file `.godot` dan import tidak bentrok.
-4. **Tunggu import selesai.** Setelah PNG atau asset diganti, tunggu Godot selesai mengimpor sebelum menekan F5.
-5. **Satu permintaan, satu tujuan.** Hindari meminta banyak fitur sekaligus. Sebutkan file/scene terkait, hasil yang diharapkan, dan hal yang tidak boleh diubah.
-6. **Uji setiap perubahan.** Minimal tekan F5 dan coba movement, animasi, serta collision yang terdampak.
-7. **Jangan edit manual** isi folder `.godot/` maupun file `.import`. Keduanya dikelola otomatis oleh Godot.
-8. **Pertahankan ukuran asset.** Karakter dan tile memakai kanvas 16x16. Mengganti ukuran tanpa menyesuaikan TileSet/SpriteFrames dapat menggeser posisi dan collision.
-9. **Pakai versi Godot yang sama.** Project ini memakai Godot 4.8 stable. Perbedaan versi dapat mengubah format scene atau perilaku engine.
-
-Contoh format permintaan yang aman:
-
-```text
-Tujuan: [fitur yang ingin dibuat]
-File/scene terkait: [path]
-Kriteria selesai: [perilaku yang harus terjadi]
-Jangan ubah: [file/scene yang harus dipertahankan]
-Pengujian: [skenario yang harus dicoba]
+```powershell
+& 'C:\Godot\Godot Engine\Godot_v4.8-stable_win64.exe' --headless --path . tests/smoke_test.tscn
 ```
 
-File `.import` di samping setiap PNG dan folder `.godot/` adalah hasil otomatis Godot, bukan bagian dari asset.
+Kalau muncul `SMOKE_OK`, alur judul, sesi, transaksi, ringkasan, dan main lagi masih aman.
+
+### Spesifikasi aset
+
+- PNG 16x16 dengan latar transparan.
+- Jangan pakai anti-aliasing atau bayangan blur. Pixel harus tegas.
+- Nama file pakai huruf kecil dan garis bawah, misalnya `item_ikan.png`.
+- Jangan mengubah ukuran frame Catie. Semua frame 16x16 dan dipakai oleh `catie_frames.tres`.
+- Untuk ikon UI kecil, ukuran 8x8 seperti `assets/ui/coin.png`.
+- Simpan aset baru di folder yang sesuai. Jangan menimpa aset lama tanpa bilang, karena beberapa masih dipakai di scene.
+
+### Gaya visual
+
+Palet warnanya belum saya kunci, tapi usahakan tetap dekat dengan warna yang sudah ada: krem, cokelat kayu, biru gelap, dan aksen emas. UI memakai font Silkscreen ukuran 8. Kalau menambah teks, pakai ukuran kelipatan 8 supaya tetap tajam.
+
+Jangan mengubah viewport, stretch mode, atau filter tekstur. Pengaturan itu yang bikin seluruh game tetap pixel-perfect.
+
+## Hal yang gampang bikin project rusak
+
+- Jangan edit isi folder `.godot/` atau file `.import`. Itu hasil otomatis Godot.
+- Pakai versi Godot yang sama, 4.8 stable. Versi lain bisa mengubah format scene.
+- Project ini ada di folder OneDrive. Pause sinkronisasi saat mengerjakan, terutama saat build. Kalau mau kolaborasi serius, lebih aman pindahkan project ke folder lokal seperti `C:\Projects\cat-shop`.
+- Jangan mengubah ukuran tile atau frame tanpa menyesuaikan TileSet dan collision. Posisi objek bisa bergeser.
+- Kalau mengganti font, tetap matikan antialiasing, hinting, dan subpixel positioning.
+
+## Rencana berikutnya
+
+Urutan yang saya mau kerjakan, tapi bisa berubah:
+
+1. Kesulitan soal bertingkat untuk 5 pelanggan.
+2. Rekor koin sesi di layar ringkasan.
+3. Animasi koin masuk ke HUD.
+4. Petunjuk singkat untuk pelanggan pertama.
+5. Efek suara.
+6. Ikon item di struk.
+7. Varian customer dan interior final.
+
+Kalau kamu mau ambil salah satu, bilang saja supaya kita tidak mengerjakan hal yang sama.
 
 ## Kredit
 
-Font UI **Silkscreen** oleh Jason Kottke, digunakan di bawah SIL Open Font License 1.1. Teks lisensi lengkap ada di `assets/ui/fonts/OFL.txt`.
+Font UI Silkscreen oleh Jason Kottke, dipakai di bawah SIL Open Font License 1.1. Teks lisensinya ada di `assets/ui/fonts/OFL.txt`.
